@@ -563,28 +563,28 @@ talk OnMouseDoubleClick {
 }
 ```
 
-### コメント
+### Comments
 
-蒼空には２パターンのコメントの記法があります。いずれも関数ブロックでのみ使うことができます。今のところトークブロックでは使うことができません。
+Sozora has two comment notations. Both can only be used in function blocks. For now, they cannot be used in talk blocks.
 
-* /* この間がコメントになる */
-* // 行の終わりまでがコメントになる
+* /* The space between these lines is the comment */
+* // The comment continues to the end of the line
 
 ```main.as
-/* ファイルの一番外側は関数ブロックなのでコメントを書くことができます */
+/* The outermost part of the file belongs to a function block, so you can write comments here */
 
-//突っ込まれたときの反応
+//Reaction to being pecked
 talk OnMouseDoubleClick {
   %{
-    //関数ブロックを埋め込むことでトークブロックでもコメントを書くことができます
+    //You can write comments in talk blocks by embedding a function block
   }
-  :ニャー。
+  :Meow.
 }
 
-//起動時
+//At startup
 function OnBoot {
-  //関数ブロック内にコメントを書くことができます
-  return "\0\s[0]おはようございます。";
+  //You can write comments in function blocks
+  return "\0\s[0]Good morning.";
 }
 ```
 
