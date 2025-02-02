@@ -1,6 +1,6 @@
 This is an introductory article that explains the new SHIORI "Aosora (aosora-shiori)" for Ukagaka Ghost, while actually using it.
 
-_Translation note: "蒼空" is translated as "Aosora" or "aosora-shiori", but if you translate it semantically from Japanese, it may be translated as "blue sky" or "Aosora". Please be aware of this if you are using machine translation to view Japanese documents._
+_Translation note: "蒼空" is translated as "Aosora" or "aosora-shiori", but if you translate it semantically from Japanese, it may be translated as "blue sky" or "Aozora". Please be aware of this if you are using machine translation to view Japanese documents._
 
 Recommended for those who are using Aosora for the first time. If you want to know the specifications and detailed functions of Aosora, please also see the "aosora-shiori Ghost Development Guide".
 
