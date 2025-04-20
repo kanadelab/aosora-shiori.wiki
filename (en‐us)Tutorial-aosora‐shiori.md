@@ -1,4 +1,4 @@
-_This file has been translated from Japanese. There may be inaccuracies or outdated information. Please cross reference with the [original file](蒼空ゴースト開発入門.md) if something seems strange, and submit an issue or correction if needed._
+_This file has been translated from Japanese. There may be inaccuracies or outdated information. Please cross reference with the [original file](../蒼空ゴースト開発入門) if something seems strange, and submit an issue or correction if needed._
 
 _Translation notes:_
 
