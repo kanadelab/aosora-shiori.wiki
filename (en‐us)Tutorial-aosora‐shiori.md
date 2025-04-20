@@ -6,6 +6,8 @@ _- The term "talk" is often used in Japanese ghosts for what the English-speakin
 
 _- "蒼空" is translated as "Aosora" or "aosora-shiori", but if you translate it semantically from Japanese, it may be translated as "blue sky" or "Aozora". Please be aware of this if you are using machine translation to view Japanese documents._
 
+----
+
 Corresponding version: v0.1.4
 
 This is an introductory article for beginners, explaining the new SHIORI "Aosora" (蒼空, aosora-shiori) for ghosts while showing how to use it.

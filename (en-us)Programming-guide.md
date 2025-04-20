@@ -6,6 +6,8 @@ _- The term "talk" is often used in Japanese ghosts for what the English-speakin
 
 _- "蒼空" is translated as "Aosora" or "aosora-shiori", but if you translate it semantically from Japanese, it may be translated as "blue sky" or "Aozora". Please be aware of this if you are using machine translation to view Japanese documents._
 
+----
+
 Corresponding version: 0.1.4
 
 This article is a guide to developing ghosts using Aosora (蒼空 / aosora-shiori). However, since Aosora itself is not yet complete, please keep in mind the potential for wobbly specifications, a lack of common features, and destructive changes in the future. Also, there may be lots of errors and crashes. For now, this article is written to give you enough information to try out the SHIORI.  
