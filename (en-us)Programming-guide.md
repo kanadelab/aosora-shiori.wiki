@@ -8,7 +8,7 @@ _- "蒼空" is translated as "Aosora" or "aosora-shiori", but if you translate i
 
 ----
 
-Corresponding version: 0.1.4
+Corresponding version: 0.1.12
 
 This article is a guide to developing ghosts using Aosora (蒼空 / aosora-shiori). However, since Aosora itself is not yet complete, please keep in mind the potential for wobbly specifications, a lack of common features, and destructive changes in the future. Also, there may be lots of errors and crashes. For now, this article is written to give you enough information to try out the SHIORI.  
 
@@ -505,6 +505,29 @@ Number of occurrences of OnMouseMove to be compared against NadenadeMoveThreshol
 
 It is not recommended to write values to it.
 
+#### TalkTimer.RandomTalkQueue
+If it is an array and has elements, the first element will be removed and spoken instead of RandomTalk when RandomTalk is called.  
+This is used when you want to reserve the next and subsequent talks.
+```
+talk FirstTalk{
+  %{ TalkTimer.RandomTalkQueue = [SecondTalk, ThirdTalk]; }
+  1st talk
+}
+
+talk SecondTalk {
+  2nd talk
+}
+
+talk ThirdTalk {
+  3rd talk
+}
+```
+
+### TalkTimer.CallRandomTalk()
+Invokes random talk and returns the result.  
+Just like when random talk occurs due to the timer, if there is a RandomTalkQueue it will be used and the random talk timer will be reset.  
+This is used when you want to do random talk from a menu, etc., the same way as a random talk that occurs over time.
+
 ### Random
 
 Random selection feature. There are not many functions at the moment, but more will be added as needed.
@@ -551,6 +574,7 @@ Some of them will not work unless you enable debug settings in the project files
 
 ```
 //Debug setting required. Append contents to log file.
+//If debugging from vscode extension, display on vscode as well.
 Debug.WriteLine("log...");
 ```
 
@@ -575,6 +599,7 @@ local a = "12345,6,789";
  
 local st = a.StartsWith("123"); // true -> Whether the string begins with "123"
 local en = a.EndsWith("789"); // true -> Whether the string ends with "789"
+local ct = a.Contains("34"); // true -> Whether it is included in the string
 local sp1 = a.Split(","); // ["12345", "6", "789"] -> Split by ","
 local sp2 = a.Split(",", 2);  // ["12345", "6,789"] -> Split by ",", maximum of 2 pieces
 local idx = a.IndexOf("3"); // 2 -> Get the index of "3"
@@ -582,6 +607,10 @@ local su1 = a.Substring(idx, 0); // "345,6,789" -> Extract specified bytes from 
 local su2 = a.Substring(idx); // "345,6,789" -> Number of characters in SubString() is optional
 local re = a.Replace("12345", "A"); // "A,6,789" -> String substitution
 local ta = a.AddTalk("\0AAA"); // -> Combine with "Talk join rules" (see talk block)
+
+local text = "abcDEF";
+local up = text.ToUpper(); // "ABCDEF" -> Convert one-byte alphabet characters to uppercase
+local lw = text.ToLower(); // "abcdef" -> Convert one-byte alphabet characters to lowercase
 ```
 ### Associative arrays
 
@@ -599,9 +628,10 @@ local keys = items.Keys(); // Get a linear array of the keys
 ```
 local items = [1,2,3];
 items.Add(4); // Add an element at the end
+items.AddRange([5,6,7]); //Array elements are grouped together and added to the end
+items.Insert(1, 1.5); // Add an element at position items[1] and shift the rest back
 items.Remove(2); // Delete an element (close the gap)
 items.Clear(); // Remove all
-items.Insert(1, 1.5); // Add an element at position items[1] and shift the rest back
 local len = items.length; //Number of elements
 ```
 ### All data types
@@ -695,7 +725,9 @@ If an error occurs during loading, no save data is loaded, etc. The error will b
 
 ### Project file settings
 The following items can be set in ghost.asproj and debug.asproj.  
-If it is deemed not to fall into either of these categories, it is interpreted as a file name and read.
+* Lines with commas are applied as settings if any of the following settings apply.  
+* Otherwise, it is interpreted as a file name and read.
+* Line comments can be made with `//`. (Block comments with `/* */` are not supported.)
 
 The debug.asproj file is intended to be used only during development, with debug settings written into it, and then excluded during distribution so that debugging functions can be enabled only during development.
 
@@ -716,6 +748,8 @@ The log file can be written to with Debug.WriteLine(), etc.
 #### debug.logfile.name,[filename]
 Generates a log file with the specified filename.
 
+#### debug.debugger.runtime,[Relative or absolute path from asproj]
+Specifies the ssp.exe to use when launching the Ghost from the vscode extension.
 
 ### Aosora as SAORI
 
@@ -756,6 +790,58 @@ When the following two events are called, they are processed on the Aosora side 
 #### Other
 
 I have never used SHIORI as SAORI, so please let me know if there are any mistakes.
+
+## VisualStudio Code Extensions
+I have also released an extension for VisualStudio Code (vscode). Please check it out.    
+Download "vscode-extension.vsix" from the release, click "..." at the top of the "Extensions" sidebar in vscode, and install it using "Install from VSIX".  
+For now, it is not yet available on vscode's marketplace, but it may be soon.
+
+What it can do.
+* Syntax highlighting (color coding)
+* Error detection in the editor
+* Send talks to ghosts
+* Debugging (experimental)
+
+### About versions
+As a general rule, please use the same version of the vscode extension and aosora.dll.  
+The vscode extension has an equivalent aosora.dll built in, which is used for some functions. This is to match the behavior.  
+As the language specifications become more stable in the future, it will be stable even if different versions are used.
+
+### Syntax highlighting
+Aosora keywords are color-coded for easy viewing. 
+No special settings are required.
+
+### Error detection in the editor
+Syntax errors in aosora can be checked in vscode without starting the ghost.  
+Errors are indicated with red wavy lines.
+
+If aosora finds an error in a file, file analysis cannot continue past that point, so only the first error per file will be displayed.  
+Therefore, it is more efficient to correct errors on the spot when they appear.
+
+Note that only syntax errors can be handled, and runtime errors are not known until execution. Just because there are no errors shown here does not mean that running the ghost will not cause errors.
+
+### Send talks to ghosts
+If a function or talk is defined at the file scope, "Send to Ghost" will be displayed.  
+Click to send the talk.  
+
+It is executed with no arguments and the result is sent to the ghost.  
+The mechanism is the same as "Satorite" in Satori.
+
+
+### Debugging (experimental)
+You can debug aosora scripts with vscode.  
+The debugging function of vscode is difficult to explain, so I will skip it here...
+
+You can start debugging a ghost by entering the following settings in asproj and pressing F5.
+Breakpoints and step execution are available.
+
+This is a trial feature, so I am sure there will be glitches, etc. Please report them.
+
+```
+// debug.debugger.runtime,Specify the path to SSP as a relative or absolute path from asproj.
+debug,1
+debug.debugger.runtime,../../../../ssp.exe
+```
 
 ## When an error occurs
 
