@@ -429,6 +429,8 @@ foreach(local value, key in items) {
 
 # null合体演算子
 `??` は null合体演算子といいます。`a ?? b` の式の場合、aがnullでなければaを、aがnullならbを結果として返します。  
+a が null でなかった場合はその時点で結果が決まるため、bは評価しません。
+
 値がnullだった場合に限り、別の値を割り当てたいときに使えます。
 ```
 local A = null;
