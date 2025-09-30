@@ -56,7 +56,7 @@ aosora はthisキーワードを省略できないタイプの言語です。
 
 ```
 class MyClass2 : MyClass {
-  function AddCount() : {
+  function AddCount() {
     this.count += 10;
   }
 }
