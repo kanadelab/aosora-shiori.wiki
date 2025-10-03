@@ -606,7 +606,8 @@ local idx = a.IndexOf("3"); // 2 -> Get the index of "3"
 local su1 = a.Substring(idx, 0); // "345,6,789" -> Extract specified bytes from a given number of bytes
 local su2 = a.Substring(idx); // "345,6,789" -> Number of characters in SubString() is optional
 local re = a.Replace("12345", "A"); // "A,6,789" -> String substitution
-local ta = a.AddTalk("\0AAA"); // -> Combine with "Talk join rules" (see talk block)
+local ta = a.AddTalk("\0AAAA"); // -> Combine with "Talk join rules" (see talk block)
+local len = a.length; // -> Get the string length
 
 local text = "abcDEF";
 local up = text.ToUpper(); // "ABCDEF" -> Convert one-byte alphabet characters to uppercase
