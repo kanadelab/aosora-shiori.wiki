@@ -21,7 +21,6 @@ talk OnNadenade {
 ```
 
 ## TalkTimer.RandomTalk
-
 ランダムトークとして呼び出す関数。
 
 ## TalkTimer.KeyRandomTalkIntervalSeconds

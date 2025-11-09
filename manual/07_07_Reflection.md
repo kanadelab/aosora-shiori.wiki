@@ -17,3 +17,9 @@ local col = "Head";
 local func = Reflection.Get( col + "つつかれ");
 return func();
 ```
+
+## Reflection.Get()
+名前で変数を取得します。
+
+## Reflection.Set()
+名前で変数に値を設定します。
