@@ -19,6 +19,7 @@ local word = Random.Select(["ういーっす", "うーっす", "おーす"]);
 local selector = Random.CreateSelector(["ういーっす", "うーっす", "おーす"]);
 local word = selector();
 ```
+Random.CreateSelector() は使うたびにあたらしい重複判定をもったオブジェクトをつくるので、ランダム選択しようとするたびに Random.CreateSelector() を使うとうまく重複回避できません。ユニット変数や関数の外側のローカル変数として作って使うといいです。
 
 ## Random.GetIndex()
 2値間の0以上の整数でランダムをとります。  
