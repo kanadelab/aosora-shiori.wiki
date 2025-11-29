@@ -1,3 +1,11 @@
+_This file has been translated from Japanese. There may be inaccuracies or outdated information. Please cross reference with the [original file](aosora0.2-での更新点) if something seems strange, and submit an issue or correction if needed._
+
+_Translation notes:_
+
+_- The term "talk" is often used in Japanese ghosts for what the English-speaking community would call a "dialogue", and is treated as a noun. Because "talk" is baked into the notation of Aosora, it will be used in the Japanese way on this page to avoid confusion. Please consider "a talk" to be a dialogue or script that would be displayed in the ghost's balloon._
+
+----
+
 While aosora 0.2 is in beta, this will be kept on a separate page.  
 Corresponding version: 0.2.5
 
@@ -320,108 +328,108 @@ catch (err) {
 }
 ```
 
-この例では isError 変数をかえるとエラーではない場合の try ブロックの return を使ったり、エラーで処理を中断して catchブロックの return を使ったりします。 
-`catch (err) { }` は err の箇所は指定した名前でローカル変数を作って、そこにエラーの内容を書き込んでくれます。いらなければ　`catch { }`とすることもできます。
-いずれにしても、「実行時エラー」にはなりません。
+In this example, changing the "isError" variable allows you to use the "return" statement in the "try" block when there is no error, or terminate processing with an error and use the "return" statement in the "catch" block. 
+`catch (err) { }` creates a local variable named "err" and assigns error content to it. If you don't need it, you can just write `catch {}` instead.
+Either way, there will be no "runtime error".
 
-もし例外があってもなくてもやりたい処理があるかもしれません。その場合は finally ブロックを使います。  
-try ブロックを例外なく終えた場合、もしくは例外があって catch ブロックを実行終えたときに実行します。  
-特殊な点として、いずれかのブロックで return 文を使ったときでも、finally ブロックを実行してから関数を離脱します。
+You may have processing that you want to perform whether an exception occurs or not. In that case, use a "finally" block.  
+It is executed when the "try" block finishes without an exception, or when an exception occurs and the "catch" block finishes executing.  
+A special feature is that even if you use a return statement in either block, the "finally" block is executed before leaving the function.
 ```
 try {
 }
 catch(err) {
 }
 finally {
-  // ここでなにかする
+  // Do something here
 }
 ```
 
-その他のポイント
-* catch ブロックで例外を再スローすることもできます。`throw err;` とすればいいです。
-  * この場合、更に上位の try - catch によって処理されるか、処理されなければ実行時エラーになります。
+Other points
+* You can also re-throw exceptions within a "catch" block. Simple use `throw err;`.
+  * In this case, it will be handled by a higher-level "try - catch", or if it is not handled, it will result in a runtime error.
 
-# 追加の機能群
-std ユニットを新規追加して、system ユニット（従来からある TalkTimer などが所属する）よりもゴースト開発的に優先度が下がる機能群を配置するようにしてあります。  
-system ユニットと違って暗黙のuse指定が入らないのでunitキーワード経由で使うか、使うファイルでuseを書くと良いです。
+# Additional features
+A new "std" unit has been added to accomodate functionality that is less critical for ghost development than the "system" unit (where components like TalkTimer reside).  
+Unlike the "system" unit, it does not have an implicit "use" specification, so it is best to use it via the "unit" keyword or write "use" in the file where you are using it.
 
 ## unit.std.File
-ファイルシステムアクセスの機能です。  
-セキュリティの観点からSecurityLevelがLocalではないSHIORIリクエストではすべて失敗します。  
-パスは空文字ではない文字列を入力して下さい。そうでない場合は例外をスローします。
+This is a file system access function.  
+For security reasons, all SHIORI requests where the SecurityLevel is not "Local" will fail.  
+Please enter a non-empty string for the path. Otherwise, an exception will be thrown.
 
 ```
 local str1 = File.ReadAllText("test.txt");
 local str2 = File.ReadAllText("test.txt", "Shift_JIS");
 ```
-File.ReadAllText() はテキストファイルを読み込んでその内容を文字列で返します。失敗するとnullが返ります。  
-読み込むファイルがUTF-8ではない場合は文字コードの指定が必要です。（現状Shift_JISのみ）
+File.ReadAllText() reads a text file and returns its contents as a string. If it fails, it returns null.  
+If the file being read is not UTF-8, you must specify the character encoding. (Currently, only Shift_JIS is supported.)
 
 ```
-File.WriteAllText("test.txt", "てすと");
-File.WriteAllText("test.txt", "てすと", "Shift_JIS");
+File.WriteAllText("test.txt", "Test");
+File.WriteAllText("test.txt", "Test", "Shift_JIS");
 ```
-File.WriteAllText() はテキストファイルを書き込む関数です。成否がtrue/falseで返ります。  
-同名のファイルは上書きするので注意してください。  
-Shift_JIS で書き込みたい場合は文字コードを指定します。
+File.WriteAllText() is a function that writes a text file. It returns true/false to indicate success or failure.  
+Please note that files with the same name will be overwritten.  
+To write in Shift_JIS, specify the character encoding.
 
 ```
 File.Move("test.txt", "test2.txt");
 File.Copy("test.txt", "test2.txt");
 ```
-File.Move(), File.Copy() はファイルを移動/リネームまたはコピーする関数です。移動元、移動先の順で書きます。成否がtrue/falseで返ります。  
-移動先ではファイルを上書きするので注意してください。
+File.Move() and File.Copy() are functions that move, rename, or copy files. Write the source and destination in that order. A true/false will be returned to indicate success or failure.  
+Please note that the file at the destination will be overwritten.
 
 ```
-File.Exists("test.txt");  // 存在するか
-File.IsFile("test.txt");  // ファイルか
-File.IsDirectory("test.txt"); // フォルダか
+File.Exists("test.txt");  // Does it exist?
+File.IsFile("test.txt");  // Is it a file?
+File.IsDirectory("test.txt"); // Is it a folder?
 ```
-これらの関数は指定したパスがフォルダ(ディレクトリ)もしくはファイルか、そもそも存在するかをtrue/falseで返します。
+These functions return true/false to indicate whether the specified path is a folder (directory) or file, and whether it exists at all.
 
 ```
 File.CreateDirectory("test/test");
 ```
-File.CreateDirectory() はフォルダを作ります。成否がtrue/falseで返ります。  
-指定したフォルダに親フォルダがない場合は、親フォルダも自動的につくります。
+File.CreateDirectory() creates a folder. It returns true/false to indicate success or failure.  
+If the sepcified folder does not have a parent folder, the parent folder will be created automatically.
 
 
 ## unit.std.JsonSerializer
-aosora のデータをjson文字列と相互に変換します。  
-セーブデータと同じ仕組みを使っているので、変換・復元できるかどうかはセーブデータと同じルールになります。
+Converts Aosora data to and from JSON strings.  
+It uses the same mechanism as save data, so conversion and restoration are subject to the same rules as save data.
 
 ```
 local str = JsonSerializer.Serialize(obj);
 ```
-JsonSerializer.Serialize() は json文字列にaosoraのデータを変換します。  
-javascriptの JSON.stringify() に似ています。
+JsonSerializer.Serialize() converts Aosora data into a JSON string.  
+It is similar to JavaScript's JSON.stringify().
 
 ```
 local obj = JsonSerializer.Deserialize(str);
 ```
-JsonSerializer.Deserialize() は json文字列をaosoraのデータに変換します。失敗するとnullを返します。  
-javascriptの JSON.parse() に似ています。
+JsonSerializer.Deserialize() converts a JSON string to Aosora data. It returns null if it fails.  
+It is similar to JavaScript's JSON.parse().
 
 ## unit.system.Error
-例外の基底クラスです。これか、これを継承したクラスのみthrow文が使えます。そうでなければthrowが使えないという実行エラーになります。  
-ちょっと機能がしょぼいので、もう少しデータをいれられたりするようになるかもしれません。
+This is the base class for exceptions. Only this class or classes inheriting from it can use "throw" statements. Otherwise, it will result in a runtime error stating that "throw" cannot be used.  
+Its functionality is a bit limited, so it might be improved to allow handling more data.
 
 ```
-new Error("メッセージ");
+new Error("Message");
 new Error();
 ```
-コンストラクタ引数はエラーメッセージを指定できます。  
-省略しても動きます。
+You can specify an error message as a constructor argument.  
+It will work even if you omit it.
 
 ```
 local e = new Error();
 e.ToString();
 ```
-ToString() は、コンストラクタで渡したエラーメッセージを取得します。
+ToString() retrieves the error message passed to the constructor.
 
 ## unit.system.RuntimeError
-aosora 側が発生させる例外です。Errorを継承しています。  
-インスタンス型判定でaosoraが発生させたものか、ゴースト側のスクリプトが発生させたものかの区別をすることもできます。
+This is an exception raised by Aosora. It inherits Error.  
+You can also distinguish whether the exception was raised by Aosora or a script on the ghost side by using instance type detection.
 
 ```
 try {
@@ -429,7 +437,7 @@ try {
 }
 catch(err) {
  if(err.InstanceOf(RuntimeError)){
-   // aosora のエラー
+   // aosora error
  }
  else {
    throw err;
@@ -437,12 +445,12 @@ catch(err) {
 }
 ```
 
-# foreach 文
-配列・連想配列ループのための新機能です。  
-`foreach(local 変数名 in 対象) { }` の形式で書くと、対象の配列の要素の中身を変数に代入して配列の要素ぶんループします。  
+# "foreach" statement
+This is a new feature for looping through arrays and associative arrays.  
+When written in the format `foreach(local [variable name] in [target]){}`, the contents of the elements in the target array are assigned to the variable, and the loop iterates through all elements of the array.  
 
-foreach は、いまのところ配列と連想配列にだけ使うことができます。  
-連想配列に使った場合、内容の追加順とループ順が一致するとは限りません。
+"foreach" can currently only be used with arrays and associative arrays.  
+When used with an associative array, the order in which the contents were added may not match the order in which they are looped through.
 
 ```
 local items = [1,2,3];
@@ -452,8 +460,8 @@ foreach(local a in items) {
 }
 ```
 
-カンマで２つ目の変数名を指定すると、２つ目の変数には配列のインデックス・連想配列のキーが格納されます。  
-キーだけがほしい場合でも１つ目は省略できないので、適当に何かを指定して下さい。
+If you specify a second variable name with a comma, the second variable will store the array index or associative array key.  
+Even if you only want the key, you cannot omit the first variable, so please specify something appropriate.
 ```
 local items = [1,2,3];
 local result = 0;
@@ -462,15 +470,15 @@ foreach(local value, key in items) {
 }
 ```
 
-* local キーワードを省略した場合、外側スコープの変数に書き込まれます。
-* foreachでループさせている対象は、その間要素数が変動する操作をすることができません。
-  * 操作を行おうとするとエラーが発生します。
+* If you omit the "local" keyword, the variable is written to the outer scope.
+* You cannot perform operations that change the number of elements of the object being looped through with "foreach".
+  * An error occurs when attempting to perform such an operation.
 
-# null合体演算子
-`??` は null合体演算子といいます。`a ?? b` の式の場合、aがnullでなければaを、aがnullならbを結果として返します。  
-a が null でなかった場合はその時点で結果が決まるため、bは評価しません。
+# null coalescing operator
+`??` is called the null coalescing operator. For the expression `A ?? B`, if A is not null, it returns A as the result, and if A is null, it returns B as the result.  
+If A is not null, the result is determined at that point, so B is not evaluated.
 
-値がnullだった場合に限り、別の値を割り当てたいときに使えます。
+It can be used when you want to assign a different value only if the original value is null.
 ```
 local A = null;
 local B = "test";
@@ -478,13 +486,13 @@ local B = "test";
 local a = A ?? B; // "test"
 ```
 
-`??=` は `+=` のように代入をかねた式です。  
-現在値がnullであれば右の値を、現在値がnullでなければ現在値を再代入します。  
+`??=` is an expression that also performs assignment, similar to `+=`.  
+If the current value is null, it assigns the value on the right side. Otherwise, it reassigns the current value.  
 
-# アンロードイベント
-aosora のアンロード時、セーブデータ保存の直前に `OnAosoraUnload` イベントを発生させるようになりました。  
-終了時に何らかの処理を行うときにいいでしょう。  
+# Unload event
+When Aosora is unloaded, the event `OnAosoraUnload` is now triggered just before the save data is saved.  
+This is useful for performing processing when exiting.  
 
-ただし、変数を別な場所に持っておいて OnAosoraUnload 内で `Save.Data` にそれらを反映する…というつくりは慎重になるべきです。  
-ここでエラーが発生してもそのままゴーストを終了するほかないのですが、そうなると OnAosoraUnload の処理が途中で終了してセーブデータを書き込むことになり、データが意図せず中途半端な状態になってしまうことがあるかもしれません。
-ゴースト起動中の必要な場面で `Save.Data` をこまめに更新するほうが確実です。
+However, be cautious about structures where variables are stored elsewhere and then save into `Save.Data` within `OnAosoraUnload`.  
+If an error occurs here, the ghost will terminate immediately. This means `OnAosoraUnload` processing may end prematurely while writing save data, potentially leaving the data in an incomplete state unintentionally.
+It is more reliable to frequently update `Save.Data` when necessary while the ghost is running.
