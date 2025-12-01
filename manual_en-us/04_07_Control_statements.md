@@ -1,10 +1,10 @@
-# 制御文
-制御文は、関数ブロックで使うループや分岐などの構造です。
+# Control statements
+Control statements are structures such as loops and branches used in function blocks.
 
-## if、else
+## if, else
 
-条件分岐を設定できます。  
-式がtrue（正）だった場合はifブロックに、false(否定)だった場合はelseブロックにすすみます。
+Conditional branches can be set up.  
+If the expression is true, it goes to the "if" block. If it is false, it goes to the "else" block.
 ```
 local a = 19;
 local b = 29;
@@ -19,25 +19,25 @@ else {
   return b;
 }
 ```
-* 条件部はかならず括弧 ( ) でくくります。
-* if, else の後は中括弧 { } によるコードブロックか、単体の文であれば中括弧を省略してそのまま記載できます。
-* if - else if - else の多段分岐がつかえます。
+* The condition part must always be enclosed in parenthesis ( ).
+* After the "if" and "else" statements, a code block can be written enclosed in curly braces { }, or if it is a single statement the curly braces can be omitted.
+* You can use multi-step branching with if - else if - else.
 
-### true か false か
-`==` などの比較・関係演算子を使った場合や、`true` か `false` を返す関数呼び出しを式につかった場合はそれに従って分岐しますが、`if` にはすべての値を入力することができます。値によってtrue/falseが決まるので、知っておいてください。
+### true or false
+When using comparison or relational operators like `==`, or when a function call returns `true` or `false` in the expression, the result will branch accordingly. However, you can input any value into `if`. Keep in mind that the value determines whether it evaluates to true or false.
 
-* false 扱いされるもの
+* Treated as false:
   * `null`
-  * 数値の `0`
-    * 数値の `0.0`, `0.00` も同じですが、文字列の `"0"` `"0.0"` は true と評価されることに注意してください
-  * 空の文字列 `""`
-    * 空白ではなく、１文字もないものだけです。
-* true 扱いされるもの
-  * false 扱いされるもの以外全部
+  * The number `0`
+    * Note that the numeric values `0.0` and `0.00` are equivalent, but the strings `"0"` and `"0.0"` evaluate to true.
+  * An empty string `""`
+    * Not spaces, only strings with no characters at all.
+* Treated as true:
+  * Everything except items treated as false
 
 ## for
 
-範囲ループの作成に便利なforループ文です。
+The "for" loop statement is useful for creating a range loop.
 ```
 // 数値の合計を示す例
 local result = 0;
@@ -46,34 +46,31 @@ for(local i = 0; i < 10; i++){
 }
 ```
 
-forのカッコの中に、初期化式、条件式、インクリメント式の３つをセミコロン ; で区切る形で記入します。初期化式には例外として local 文も使えます。
+In the parenthesis of the "for", write an initialization expression, a condition expression, and an increment expression, each separated by semicolons ;. As an exception, the "local" statement can be used in initialization expressions.
 
-1. 初期化式を実行します
-2. 条件式を実行します
-3. 条件式の結果が false として評価されたらforの処理は終了、つぎの文へすすみます。
-4. for文の本文ブロックを実行します
-5. インクリメント式を実行します
-6. 2に戻り、再度条件式を評価します
+1. Execute initialization expression
+2. Execute the condition expression
+3. If the result of the condition expression evaluates to false, the for loop ends and the program proceeds to the next statement.
+4. Execute the body block of the for statement
+5. Execute the increment expression
+6. Return to 2 and evaluate the condition expression again
 
 ### while
 
-whileは一般的な条件付きループを実装します。  
-文を処理しようとするたびに、条件部を評価して、trueである限り何度でも実行します。falseになると次に進みます。
+The "while" statement implements a general conditional loop.  
+The condition is evaluated each time the body is processed, and the body is processed repeatedly as long as the condition is true. When the condition becomes false, the loop ends.
 ```
 local a = 0;
-// while の基本例: 条件が true の間ループが実行されます。
-// ここでは a < 3 にして実行される例にしています。
+// Basic example of a while loop: The loop runs while the condition is true.
+// Here, it's set to a < 3 to demonstrate how it runs.
 while(a < 3) {
   a += 3;
 }
 ```
 
 ### foreach
-配列・連想配列ループのための新機能です。  
-`foreach(local 変数名 in 対象) { }` の形式で書くと、対象の配列の要素の中身を変数に代入して配列の要素ぶんループします。  
-
-foreach は、いまのところ配列と連想配列にだけ使うことができます。  
-連想配列に使った場合、内容の追加順とループ順が一致するとは限りません。
+This is a new feature for looping through arrays and associative arrays.  
+When written in the format `foreach(local [variable name] in [target]){}`, the contents of the elements in the target array are assigned to the variable, and the loop iterates through all elements of the array.  
 
 ```
 local items = [1,2,3];
@@ -83,8 +80,8 @@ foreach(local a in items) {
 }
 ```
 
-カンマで２つ目の変数名を指定すると、２つ目の変数には配列のインデックス・連想配列のキーが格納されます。  
-キーだけがほしい場合でも１つ目は省略できないので、適当に何かを指定して下さい。
+If you specify a second variable name with a comma, the second variable will store the array index or associative array key.  
+Even if you only want the key, you cannot omit the first variable, so please specify something appropriate.
 ```
 local items = [1,2,3];
 local result = 0;
@@ -93,28 +90,28 @@ foreach(local value, key in items) {
 }
 ```
 
-* local キーワードを省略した場合、外側スコープの変数に書き込まれます。
-* foreachでループさせている対象は、その間要素数が変動する操作をすることができません。
-  * 操作を行おうとするとエラーが発生します。
+* If you omit the "local" keyword, the variable is written to the outer scope.
+* You cannot perform operations that change the number of elements of the object being looped through with "foreach".
+  * An error occurs when attempting to perform such an operation.
 
  
 
 ### break
 
-実行中のループを１つ離脱します。
+Exits 1 running loop.
 ```
 while(true) {
 
- //ループを離脱
+ //Leaving the loop
  break;
 
- //ここは実行されない
+ //This section is not executed
 
 }
 ```
 ### continue
 
-実行中のループを１つ、次の周回にすすめます。
+Advances the currently running loop to the next iteration.
 ```
 for(local i = 0; i < 10; i++ ){
 
@@ -122,12 +119,12 @@ for(local i = 0; i < 10; i++ ){
     continue;
   }
 
-  //continueを実行した場合はここは実行されない
+  //If the "continue" is executed, this section is not executed
 }
 ```
 ### return
 
-return文は、関数に戻り値をつけたり途中で終了したりするときに使います。
+The "return" statement is used to assign a return value to a function, or terminate it prematurely.
 ```
 function Func {
   return 2;

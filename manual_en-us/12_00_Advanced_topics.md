@@ -1,7 +1,7 @@
 ````markdown
-# 発展的なトピック
+# Advanced topics
 
-この章は現在準備中です。今後、ユニット設計の高度なテクニック、パフォーマンス最適化、運用上の注意点、設計パターンの事例などを追加する予定です。
+This chapter is currently under development. We plan to add advanced unit design techniques, performance optimization, operational considerations, and design pattern examples.
 
-寄稿や提案を歓迎します。トピックの提案があれば issue または PR を作成してください。
+Contributions and suggestions are welcome. If you have topic suggestions, please create an issue or pull request.
 ````

@@ -1,24 +1,24 @@
-# トーク(talk)ブロック
-トークブロックはトーク本文を書くのに適した記法構造です。  
-トークブロックでは関数ブロックと異なる記法を使用しているため、分けて考える必要があります。
+# Talk blocks
+Talk blocks are a syntax structure suitable for writing dialogue content.  
+Since talk blocks use different syntax from function blocks, they must be considered separately.
 
-起動時のトークを書こうとすると、関数を使う場合このように書きます。
+When writing a startup talk, if using a function, it would be written like this:
 ```
 function OnBoot {
-    return "\0\s[0]おはよう！";
+    return "\0\s[0]Hello!";
 }
 ```
 
-一般的なプログラミング言語で文字列を返そうとすると、だいたいこうなりますが、ゴースト開発ではちょっと使いづらいのでトークを書くのに適した専用の記法を用意しました。
+When trying to return a string in most programming languages, it usually looks like this. But it's a little difficult to use in ghost development, so we've created a dedicated syntax better suited for writing talks.
 
-里々というSHIORIを参考にしているので、里々のわかる方は扱いやすいかもしれません。
+It's inspired by the SHIORI called Satori, so those who are familiar with Satori may find it easy to use. 
 
 ```
 talk OnBoot {
-    \s[0]おはよう！
+    \s[0]Hello!
 }
 ```
 
-* `talk` から書き始めて、名前などはfunction と同じように書きます。
-  * function 同様に引数や呼び出し条件が使えます。
-* トークブロック専用の記法もあるので、次のページ以降で紹介します。
+* Start with `talk` and write names and such the same way as functions.
+  * Like functions, you can use arguments and call conditions.
+* There are also syntax elements specific to talk blocks, which will be introduced in the following pages.

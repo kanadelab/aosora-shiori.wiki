@@ -1,22 +1,22 @@
-# データ型
-蒼空には数値や文字列など基本的なデータタイプや、連想配列や線形配列のような構造、様々な動きをする機能群などのオブジェクトがあります。
+# Data types
+Aosora contains basic data types like numbers and strings, structures such as associative arrays and linear arrays, and objects with various functions.
 
-# 基本型
-## 数値
-数値リテラル `5` `9.7` など、一般的な数値のデータの種類。
+# Basic types
+## Numbers
+Data type for general numerical values, such as the numeric literals `5` or `9.7`.
 
-## 文字列
-文字列リテラル `"abc"` などで用意した文字列のデータ型です。
+## Strings
+Data type for strings, such as the string literal `"abc"`.
 
-## 真偽値(bool)
-true か false です。  
-直接 true/false を書くか、関係演算子 `>=` などを計算した結果でつくられます。
+## Boolean values (bool)
+true or false.  
+Created by directly writing true/false, or created as the result of operations using relational operators like `>=`.
 
 ## null
-値が無いことを示します。  
-null型の値は唯一 `null` だけです。
+Indicates the absence of a value.  
+The only value of the null type is `null` itself.
 
-## オブジェクト型
-これ以外の、連想配列や線形配列、その他いろいろは全部「オブジェクト型」というくくりになります。  
-オブジェクト型のなかで、様々な種類があるという形です。
+## Object type
+All other types, such as associative arrays and linear arrays, fall under the umbrella of "object types".  
+There are various kinds of object types.
 

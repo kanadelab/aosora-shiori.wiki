@@ -1,28 +1,28 @@
-# 組み込み機能群
-SHIORI Event の Reference を取得する機能や、文字列を処理する機能、セーブデータなど一般的なゴースト開発で使われる機能は、特別な準備なしに使うことができます。
+# Built-in functions
+Functions commonly used in ghost development, such as retrieving SHIORI Event references, processing strings, and saving data, can be used without any special preparation.
 
-これらをこの章の各ページで紹介しています。
+Each of these is introduced on a separate page in this chapter.
 
-* [[基本的なデータ型の機能|07_01_基本的なデータ型の機能]]
-  * 文字列や数値、線形配列、連想配列で使える機能です。
-* [[Save|07_02_Save]]
-  * セーブデータとしてデータを読み書きできる機能です。
-* [[Time|07_03_Time]]
-  * 現在の時間などを取得できる機能です。
-* [[TalkTimer|07_04_TalkTimer]]
-  * ランダムトークやなでられイベントを自動的に呼び出してくれる機能です。
-* [[Shiori|07_05_Shiori]]
-  * SHIORI Event の Reference などを取得できる機能です。
-* [[Random|07_06_Random]]
-  * ランダム機能です。乱数や配列要素のランダム選択ができます。
-* [[Reflection|07_07_Reflection]]
-  * 名前から変数や関数にアクセスできる機能です。
-* [[Saori|07_08_Saori]]
-  * Saori-universal をロードして呼び出せる機能です。
-* [[TalkBuilder|07_09_TalkBuilder]]
-  * トークブロックの挙動を設定・制御する機能です。
-* [[Debug|07_10_Debug]]
-  * ゴースト開発のためのデバッグで使える機能です。
-* [[OverloadedFunctionList|07_11_OverloadedFunctionList]]
-  * `talk Name {...}` や `function Name {...}` 構文で作成されるランダム呼び出しオブジェクトです。
+* [[Basic data type functions|07_01_Basic_data_type_functions]]
+  * These functions can be used with strings, numbers, linear arrays, and associative arrays.
+* [[Save|07_02_Save_(en-us)]]
+  * These functions allow you to read and write data as save data.
+* [[Time|07_03_Time_(en-us)]]
+  * These functions allow you to obtain the current time, etc.
+* [[TalkTimer|07_04_TalkTimer_(en-us)]]
+  * These functions automatically trigger random talk and petting events.
+* [[Shiori|07_05_Shiori_(en-us)]]
+  * These functions allow you to obtain references to SHIORI Events.
+* [[Random|07_06_Random_(en-us)]]
+  * These are random functions. It can generate random numbers or randomly select array elements.
+* [[Reflection|07_07_Reflection_(en-us)]]
+  * These functions allow you to access variables and functions by name.
+* [[Saori|07_08_Saori_(en-us)]]
+  * These functions allow you to load and call Saori-universal.
+* [[TalkBuilder|07_09_TalkBuilder_(en-us)]]
+  * These functions allow you to set and control the behavior of talk blocks.
+* [[Debug|07_10_Debug_(en-us)]]
+  * These functions allow be used for debugging during ghost development.
+* [[OverloadedFunctionList|07_11_OverloadedFunctionList_(en-us)]]
+  * These functions affect randomly called objects created with the `talk Name {...}` or `function Name {...}` syntax.
 

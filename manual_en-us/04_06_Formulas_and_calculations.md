@@ -1,57 +1,57 @@
-# 式と計算
-「式」は蒼空のいろんなところで使うことができます。ほとんど全部です。  
-リテラルをかけるところは全部式が使えますし、リテラル自体が式とも言えます。
+# Formulas and calculations
+"Expressions" can be used almost everywhere in Aosora.  
+You can use expressions anywhere you can use literals, and literals themselves can be considered expressions.
 
-一番シンプルな式の使いどころは変数でしょうか。
+The simplest use case for expressions is probably variables.
 ```
-local a = 式;
+local a = expression;
 ```
-式を使って計算できます。計算しなくても式です。
+You can perform calculations using an expression. It is an expression even if you don't perform a calculation.
 ```
-local a = 30;               // 式
-local b = 12 + 18 + a;      // 式
+local a = 30;               // expression
+local b = 12 + 18 + a;      // expression
 ```
 
-## 四則演算
-数値同士を足したり引いたりします。足し算だけは文字列同士をくっつけるのにも使います。
-### 足し算 `+`
-  * 値同士を足します。
-  * 数値同士は数値として足し算します。
-  * 文字列同士は文字列をくっつけます。片方が文字列ならもう片方を文字列に変換してくっつけます。
+## Arithmetic operations
+Add and subtract numbers. Addition is also used to concatenate strings.
+### Addition `+`
+  * Adds values together.
+  * Numerical values are added as numbers.
+  * Strings are concatenated. If one is a string, the other is converted to a string and then concatenated.
 
-### 引き算 `-`, 掛け算 `*`, 割り算 `/`, 剰余 `%`
-  * 数値同士はそれぞれ計算します。それ以外は存在しえない数値という意味の NaN という特殊な数値が返されます。
+### Subtraction `-`, multiplication `*`, division `/`, modulus `%`
+  * Numbers are calculated as expected. For anything else, a special value called NaN is returned, which means "Not a Number".
 
-## 関係演算子 `==`, `!=`, `>`, `<`, `>=`, `<=`
-左右２値を比較して成立する場合に true, しない場合に false になります。
-if文やループの条件としてよく使います。
-* `==` 等しい場合
-* `!=` 等しくない場合
-* `\>` 左の方が大きい場合
-* `\<` 右のほうが大きい場合
-* `\>=` 左のほうが大きいか、右と等しい場合
-* `\<=` 右の方が大きいか、左と等しい場合
+## Relational operators `==`, `!=`, `>`, `<`, `>=`, `<=`
+It compares the values on the left and right sides and evaluates to `true` if either is true, and `false` if not.
+They are commonly used as the condition for "if" statements and loops.
+* `==` If equal
+* `!=` If not equal
+* `\>` If the left side is greater than the right side
+* `\<` If the right side is greater than the left side
+* `\>=` If the left side is greater than or equal to the right side
+* `\<=` If the right side is greater than or equal to the left side
 
-## 論理演算子 &&,||,!
-and条件、or条件と、true/falseの反転です。
+## Logical operators &&, ||, !
+"and" condition, "or" condition, and true/false inversion.
 
-## オブジェクトメンバ演算子 .
-  * `Obj.Key` の形で連想配列などのオブジェクトの中身を参照します。
-  * キーに数値を使う場合は対応してないのでインデックス参照のほうを使います。
-## インデックス参照 [ ]
-  * `Obj["Key"]` の形で連想配列などのオブジェクトの中身を参照します。
+## Object member operator .
+  * References the contents of an object like an associative array in the form `Obj.Key`.
+  * Does not support numeric keys; use index reference instead.
+## Index reference [ ]
+  * Use the form `Obj["Key"]` to access the contents of objects like associative arrays.
 
-## 計算順序指定
-カッコ `( )` による計算順序の指定もできます。
+## Calculation order specification
+You can also specify the order of operations using parenthesis `( )` .
 ```
 local a = 2 + 3 * 2;    // 8
 local b = (2 + 3) * 2;  // 10
 ```
 
-## 関数呼び出し式
-* 関数に続けて`()`で関数を呼び出せます。
-* `()`の中に`,`区切りで引数を書いて渡せます。
-* 必ずしも式は、「何かに結果を渡す」必要はないので、単体でつかってもいいです。
+## Function call expressions
+* You can call a function by placing `()` immediately after it.
+* Arguments can be passed inside the `()`, separated by `,`.
+* An a function call doesn't necessarily have to "pass a result to something", it can be used on its own.
 ```
 function TestFunc1 {
     return "a";
@@ -66,15 +66,15 @@ function OnBoot {
     local result2 = TestFunc2(15);
     TestFunc1();
 
-    return "\0\s[0]{result1} と {result2}";
+    return "\0\s[0]{result1} and {result2}";
 }
 ```
 
-## null合体演算子
-`??` は null合体演算子といいます。`a ?? b` の式の場合、aがnullでなければaを、aがnullならbを結果として返します。  
-a が null でなかった場合はその時点で結果が決まるため、bは評価しません。
+## null coalescing operator
+`??` is called the null coalescing operator. For the expression `A ?? B`, if A is not null, it returns A as the result, and if A is null, it returns B as the result.  
+If A is not null, the result is determined at that point, so B is not evaluated.
 
-値がnullだった場合に限り、別の値を割り当てたいときに使えます。
+It can be used when you want to assign a different value only if the original value is null.
 ```
 local A = null;
 local B = "test";
@@ -82,13 +82,13 @@ local B = "test";
 local a = A ?? B; // "test"
 ```
 
-`??=` は `+=` のように代入をかねた式です。  
-現在値がnullであれば右の値を、現在値がnullでなければ現在値を再代入します。  
+`??=` is an expression that also performs assignment, similar to `+=`.  
+If the current value is null, it assigns the value on the right side. Otherwise, it reassigns the current value.  
 
-## 連想配列初期化式 { }
-`{ }` でくくった中を、「名前:値」の記法で記述したものが連想配列の初期化式です。
-カンマ区切りで複数記入できます。
-名前はシンボル名のみが使用できますが、値には各種の式を使うこともできます。
+## Associative array initialization expression { }
+The initialization expression for an associative array is written using the notation "name:value" inside curly braces `{ }`.
+Multiple entries can be separated by commas.
+Only characters that can be used in symbol names can be used for the name, but various expressions can be used for the value.
 ```
 local a = {
   b: 12,
@@ -96,25 +96,25 @@ local a = {
 };
 ```
 
-if文などと似ていますがコードブロックではなく式の１つなので中括弧 `{ }` で終わる場合でもセミコロン `;` が必要です。
+Although it is similar to an if statement, it is an expression and not a code block, so a semicolon ; is required even though it ends with a brace `{ }`.
 
-## 線形配列初期化式 [ ]
-`[ ]`でくくった中をカンマ区切りで値を列挙できます。順番に、0から始まる内容の配列がつくられます。
+## Linear array initialization expression [ ]
+Values can be listed inside brackets `[ ]`, separated by commas. An array will be created with the contents in that order, starting from 0.
 ```
 local a = [0,1,2,3,4,5];
 ```
-バージョン demo4 以前はインデックスをキーにした連想配列を生成していましたが、線形配列オブジェクトを生成するようになりました。添字 [ index ] で要素を取得できるほか、「組み込みオブジェクト」の欄に使用できるメソッドを挙げています。
+Versions up to demo4 generated an associative array with index keys, but now it generates a linear array object. Elements can be retrieved using the subscript [ index ], and available methods are listed in the "Built-in objects" section.
 
-## 関数式 function
-functionから始まる関数初期化式は、関数オブジェクトを返します。関数式も`{ }` で終わりますが、式の一部なので中括弧で終わってもセミコロンが必要です。
+## function expression
+Function initialization expressions beginning with "function" return a function object. Function expressions are also terminated with braces `{ }`, but since they are part of an expression, they still require a semicolon.
 ```
 local a = function(){ return 1; };
 a();
 ```
-関数式は関数を作るという意味では同じですが、違いもあります。関数式は関数そのものを作りますが、関数定義は関数の集合オブジェクトに関数を追加します。そのため関数式は関数名や、呼び出し条件部がありません。
+Function expressions are the same in the sense that they create functions, but there are differences. A function expression creates a function itself, while a function definition adds a function to a set of function objects. Therefore, a function expression does not have a function name or a calling condition.
 
-### 関数式の省略記法
-仮引数リストを `| |` で囲む形で、 function() の代わりにできる省略記法です。中身に式１つしかない場合、returnも省略できます。
+### Shorthand notation for function expressions
+This is an abbreviation that can be used in place of function() by enclosing the list of optional arguments in `| |`. If there is only one expression in the list, "return" can also be omitted.
 ```
 local a = || { 1; };
 a();
