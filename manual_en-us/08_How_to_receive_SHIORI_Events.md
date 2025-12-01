@@ -1,17 +1,17 @@
-# SHIORI Eventの受け方
-これまで度々紹介していますが、あらためて SHIORI Eventへの反応について説明します。
+# How to receive SHIORI Events
+I have mentioned it many times so far, but I will explain the reaction to SHIORI Events again.
 
-SHIORI Event が発生すると、ユニット変数として存在する同じ名前のトークまたは関数を引数なしで呼び出します。
+When a SHIORI Event occurs, a talk or function with the same name that exists as a global variable is called with no arguments.
 
-呼び出された関数が文字列を返せばそれがそのまま結果として使われます。関数を返した場合は、それをさらに引数なしで呼び出してその結果を使います。それ以外を返した場合は文字列に変換した結果を使います。
+If the called function returns a string, it is used as the result. If it returns a function, it is called with no arguments and the result is used. If it returns anything else, it is converted to a string and the result is used.
 
-最終的に文字列が空であれば 204 No Contentを、中身があれば 200 OK をベースウェアに返します。
+Finally, if the string is empty, 204 No Content is returned to the baseware. If the string contains content, 200 OK is returned to the baseware.
 
-ただし、ピリオド . の含まれるイベントはピリオドをアットマーク @ に変換して呼び出します。蒼空がピリオドを演算子として使用するため、関数名などに使用することができないための対策です。@は名前に使えます。
+However, events containing a period . will be called with the period converted to an at symbol @. This is because Aosora uses periods as operators, so they cannot be used in function names, etc. @ can be used in names instead.
 
-例: OnUpdate.OnDownloadBegin -> OnUpdate@OnDownloadBegin
+Example: OnUpdate.OnDownloadBegin -> OnUpdate@OnDownloadBegin
 ```
-// これが呼ばれる
+// This is called
 function OnUpdate@OnDownloadBegin {
     return "\0talk";
 }

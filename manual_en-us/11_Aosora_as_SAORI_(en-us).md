@@ -1,38 +1,38 @@
 # Aosora as SAORI
 
-蒼空をSAORIとしてロードできるようにしました。  
+Aosora can be loaded as SAORI.  
 
-その場合、リクエストの最初の引数がSHIORI EventのID、それ以降の引数が SHIORI の Reference として蒼空に渡されます。尚、Aosora側の使用上、最初の引数にピリオドが含まれる場合は呼び出し時にアットマークに変換されます。
+In this case, the first argument of the request is the ID of the SHIORI Event, and subsequent arguments are passed to Aosora as SHIORI References. Note that if the first argument contains a period, it will be converted to an at symbol @ when the request is made.
 
-戻り値は関数の戻り値をSAORIの戻り値にします。「Shiori.SaoriValues」の線形配列に値をセットすることでValueを返すこともできます。
+The return value of the function will be the return value of the SAORI. You can also return a value by setting the value in the linear array "Shiori.SaoriValues".
 
-## 里々の場合
+## In the case of Satori
 
-aosora.dll を aosora という名前で satori_conf.txt で読み込むように指定し、main.as を ghost.asproj で読み込むようにしている場合です。
-```dic_main.txt(里々)
-：（１）はろー、蒼空！
+This is the setup when aosora.dll is specified to be loaded with the name aosora in satori_conf.txt, and main.as is specified to be loaded in ghost.asproj
+```dic_main.txt(Satori)
+：（１）Hello, Aorora!
 （aosora,AosoraTest,里々）（Ｓ０）
  ```
 
-```main.as(蒼空)
+```main.as(Aosora)
 function AosoraTest() {
-  Shiori.SaoriValues = ["こんにちは！"];
-  return "\s[1]はろー、{Shiori.Reference[0]}！";
+  Shiori.SaoriValues = ["Greetings!"];
+  return "\s[1]Hello, {Shiori.Reference[0]}!";
 }
 ```
 
-## エラーハンドリング
+## Error handling
 
-下記２つのイベントを呼び出したときは、蒼空側で処理をして、エラーの情報を返します。
+When the following two events are called, they are processed on the Aosora side and return error information.
 
 * HasLoadError
-  * SAORI読み込み時にエラーが発生した場合に1, そうでなければ0が帰ります。
-  * スクリプトのパースエラーや、起動イベントでエラーが発生した場合に起動失敗扱いになり、通常のイベントの呼び出しができなくなります。
+  * Returns 1 if an error occurs when reading SAORI, returns 0 otherwise.
+  * If there is a script parsing error or an error occurs during a startup event, it will be treated as a startup failure and normal event invocation will not be possible.
 
 * GetLastError
-  * GetError, HasLoadError 以外で、最後に呼び出したときに発生したエラー情報を返します。
-  * エラーがなければ0、エラーがあればエラーの数を返します。通常エラー情報は1つですが、スクリプトパースエラーの場合は複数返ります。
-  * GetLastErrorが0ではない場合で、HasLoadErrorが1なら読み込みエラー、HasLoadErrorが0なら実行時のエラーといえます。
+  * Returns the error information that occurred during the last call, excluding GetError and HasLoadError.
+  * Returns 0 if there are no errors, or the number of errors if there are errors. Usually, there is only one error, but if there is a script parse error, multiple errors are returned.
+  * If GetLastError is not 0 and HasLoadError is 1, it is a read error, and if HasLoadError is 0, it is a runtime error.
 
-## その他
-作者は SHIORI as SAORI は使ったことがないので、間違いとかあったら教えて下さい。
+## Other
+I have never used SHIORI as SAORI, so please let me know if there are any mistakes.

@@ -1,23 +1,21 @@
-# 蒼空の起動終了処理
-SHIORIがゴーストに読み込まれてゴーストが起動するとき、ゴーストが終了してSHIORIを終えるときの挙動説明です。
+# Aosora startup and shutdown procedure
+This is an explanation of the behavior for when the ghost starts up and is loaded, and when it shuts down and the SHIORI is unloaded.
 
-## 起動処理
-蒼空はまず ghost.asproj をロードして、スクリプトファイルのリストアップや設定情報を収集します。  
-次に debug.asproj があれば、ghost.asproj の続きとみなして同じように読み込みます。
+## Startup process
+Aosora first loads ghost.asproj to collect the list of script files and configuration information.  
+Next, if debug.asproj is available, it is regarded as a continuation of ghost.asproj and loaded in the same way.
 
-スクリプトがエラーなくロードできたら、内部的に OnAosoraDefaultSaveDataイベントを発生させます。このときにデフォルトセーブデータを Save.Data に書き込むことができます。
+If the script loads without error, the event OnAosoraDefaultSaveData is raised internally. At this time the default save data can be written to "Save.Data".
 
-次に savedata.asv からセーブデータを読み込んで、Save.Data に上書きします。  
-セーブデータを読み込んだ後に内部的に OnAosoraLoad イベントを発生させます。このときにAosoraの初期設定を行うことを勧めます。
+Next, the saved data is read from savedata.asv and overwrites "Save.Data".  
+The event OnAosoraLoad is raised internally after loading saved data. It is recommended that the initial configuration of Aosora be done at this time.
 
-読み込み時にエラーが発生した場合は、セーブデータの読み込みなどは行いません。ベースウェアに対してエラーを報告するのと同時に、ゴースト上にエラーガイダンスを表示します。
+If an error occurs during loading, no save data is loaded. The error will be reported to the baseware and an error message will be displayed by the ghost.
 
-## 終了処理
-aosora のアンロード時、セーブデータ保存の直前に `OnAosoraUnload` イベントを発生させるようになりました。  
-終了時に何らかの処理を行うときにいいでしょう。  
+## Shutdown process
+When Aosora is unloaded, the event `OnAosoraUnload` is now raised just before the save data is saved.  
+This is useful for performing processing when exiting.  
 
-ただし、変数を別な場所に持っておいて OnAosoraUnload 内で `Save.Data` にそれらを反映する…というつくりは慎重になるべきです。  
-ここでエラーが発生してもそのままゴーストを終了するほかないのですが、そうなると OnAosoraUnload の処理が途中で終了してセーブデータを書き込むことになり、データが意図せず中途半端な状態になってしまうことがあるかもしれません。
-ゴースト起動中の必要な場面で `Save.Data` をこまめに更新するほうが確実です。
-
-起動処理でエラーが出ている場合は終了処理をスキップするので、意図せずセーブデータがクリアされたりすることはないようになっています。
+However, be cautious about structures where variables are stored elsewhere and then save into `Save.Data` within `OnAosoraUnload`.  
+If an error occurs here, the ghost will terminate immediately. This means `OnAosoraUnload` processing may end prematurely while writing save data, potentially leaving the data in an incomplete state unintentionally.
+It is more reliable to frequently update `Save.Data` when necessary while the ghost is running.
