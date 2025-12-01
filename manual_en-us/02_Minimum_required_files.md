@@ -26,7 +26,7 @@ If you update ghost.asproj via network update to change the files used, you can 
 When using the scripts in this document, write the name of any desired script file in ghost.asproj as shown below, then write the document's contents into that script file and start the ghost.
 
 If a debug.asproj file exists for writing debug settings, it will also be loaded.  
-For for information, please see "[[プロジェクトファイル設定|10_プロジェクトファイル設定]]". //TODO link
+For for information, please see "[[Project file settings|10_Project_file_settings]]".
 
 ## Script file
 This file is where ghost processing and dialogue content is written. In other SHIORI implementations, it may be called a dictionary file.

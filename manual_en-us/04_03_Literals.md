@@ -45,8 +45,8 @@ There is no escape character.
 Since there is no escape character, if you want to write one of the two, enclose it in the other.
 
 ## Booleans
-It can be one of two things, `true` or `false`, which mean something like "yes" or "no".  //TODO i'm really iffy on this one... google and firefox are both giving me weird output
-It is often used for branches, such as "if" statements.
+true and false represent two states: yes or no, possible or impossible.
+They are often used for branches, such as in "if" statements.
 
 ## null
-It indicates that there is no value. For example, if you create a local variable with a `local` statement, but put nothing inside it, then the value will be `null`. //TODO i would like to check this one also, I added a few words here to help it make sense...
+It indicates that there is no value. For example, if you create a local variable with a `local` statement, but do not assign anything to it, then the value will be `null`.

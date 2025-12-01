@@ -4,7 +4,7 @@ Variables can be used to store numbers or strings during calculations.
 
 # Local variables
 A statement starting with "local" is a local variable declaration.  
-Local variables are used for things needed only within that function. They can have the same name as other variables without causing problems, which makes them convenient. //TODO translation wants to say "and functions" but I don't know if that's right...
+Local variables are used for things needed only within that function. They can have the same name as variables in other functions without causing problems, which makes them convenient.
 
 You don't have to have an assignment expression, but in that case it is assumed to be null.
 ```
