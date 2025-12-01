@@ -13,7 +13,7 @@ You can use Aosora without knowing these functions.
 This is intended for when you want to do more advanced programming with Aosora, so you only need to read them when you feel the need.
 
 # class
-It offers a limited version of the class functionality found in typical object-oriented languages.
+There is a limited version of the class functionality found in typical object-oriented languages.
 It may be easy to understand for those who have used such languages, but it is a somewhat complex feature.
 
 Simply put, a class is a combination of an associative array and a function, and allows you to set processes and data together.
@@ -118,7 +118,7 @@ function MyFunc() {
 }
 ```
 
-This time, there is a MyFunc function with the same name in a different file.  
+Now there is a MyFunc function with the same name in a different file.  
 However, the MyFunc function in this file is the one that will be called by OnMouseDoubleClick.  
 The "MyFunct function in the myunit unit" is located within a unit (or compartment) named myunit, so it is clearly distinguisted from this MyFunc.
 
@@ -278,11 +278,11 @@ Aosora is designed to be easy to use even for those without extensive programmin
 As a general rule, "processing failure" is not an exception, and functions that return information via a return value will return "null" or indicate success/failure through the return value.  
 Exceptions are only thrown when the argument content is clearly incorrect or when the number of arguments is insufficient.
 
-This approach minimizes exceptions as long as the functions are used correctly, allowing users to write basic processing without requiring the knowledge covered in this section.
+The approach is to minimize exceptions as long as the functions are used correctly, allowing users to write basic processing without requiring the knowledge covered in this section.
 
 ## Raising an exception
 
-To throw an exception from a program, write an exception object after the "throw" statement.  
+To raise an exception from a program, write an exception object after the "throw" statement.  
 Passing a value is similar to the `return` statement.  
 However, only instances of the Error class and its subclasses can be passed here. In the example below, the Error class is created using "new". (For "class" and "new", please refer to the class documentation.)
 ```
@@ -299,7 +299,7 @@ throw new Error("Error!");
 ```
 
 Also, since exceptions are classes, you can create original exceptions through inheritance.  
-Details of the Error class are summarized in the additional features section at the end. //TODO find the proper name of this after translation?
+Details of the Error class are summarized in the additional features section at the end.
 ```
 class MyError : Error {
   init : base("Error") {
