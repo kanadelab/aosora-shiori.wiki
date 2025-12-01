@@ -1,37 +1,37 @@
-# 変数
-関数ブロックでは変数を宣言（用意）して使うことができます。  
-変数は、計算途中の数値や文字列を置いておくのに使えます。
+# Variables
+You can declare (create) variables in function blocks.  
+Variables can be used to store numbers or strings during calculations.
 
-# ローカル変数
-local から始まる文はローカル変数宣言文です。  
-ローカル変数は、その処理でだけ使うものに使います。ほかの関数などと名前がかぶっても良いので、こまりにくいです。
+# Local variables
+A statement starting with "local" is a local variable declaration.  
+Local variables are used for things needed only within that function. They can have the same name as other variables without causing problems, which makes them convenient. //TODO translation wants to say "and functions" but I don't know if that's right...
 
-代入式はなくてもいいですが、その場合は null を代入したことにされます。
+You don't have to have an assignment expression, but in that case it is assumed to be null.
 ```
 local name = 10.0;
 ```
 
-# ローカル変数のスコープ
-変数はブロックスコープといって、宣言したブロックでだけ使うことができます。
-これによって関係ない場所同士のローカル変数は内容が被らないので名前被りにこまりにくいです。
+# Scope of local variables
+Local variables have block scope and can only be used within the block where they are declared.
+This prevents local variables in unrelated locations from having overlapping contents, making it easier to avoid name collisions.
 
-変数はデータのいれものであって数字自体ではないので、`return` などでスコープ外に値を渡しても値がつかえなくなるわけではないです。
+Variables are containers for data, not the numbers themselves, so passing values outside their scope using `return` does not cause the values to become unusable.
 
 ```
 if(a) {
     local b = 10;
 }
 
-// ここには b は無い
+// There is no b here
 
 if(c) {
-    local b = 20;   // 上の b とは別物。
+    local b = 20;   // This is different from the above b
     return b;
 }
 
 ```
 
-スコープは関数をまたいで有効なので、そのファイルでしか使わない変数があれば一番外側のスコープでローカル変数を用意することもできます。
+Since the scope is valid across a whole function, you can create local variables in the outermost scope that exist only in that file.
 
 ```
 local test = "test";
@@ -41,14 +41,14 @@ function Test {
 }
 ```
 
-# ユニット変数
-`local` 指定していない名前の変数に内容を書き込むと、ユニット変数というものとして扱われます。  
-ユニットについては後の章で説明しますが、グローバル変数といわれるものに近く、好きなところからアクセスできます。
+# Unit variables
+When you assign a value to a variable without the `local` specification, it is treated as a unit variable.  
+Units will be described in a later chapter, but these variables are similar to what are called global variables and can be accessed from anywhere.
 
 ```
 A = 123;
 
 function Test {
-    return A;   // ユニット変数の A をつかう
+    return A;   // Use unit variable A
 }
 ```

@@ -1,53 +1,52 @@
-# リテラル
-`3`, `"item"`, `1.9`, `true` などは、ある決まった値を示す「リテラル」とプログラミング的には言います。
+# Literals
+`3`, `"item"`, `1.9`, `true` are "literals" which indicate a fixed value.
 
-蒼空で使えるリテラルは次の通りです。
-## 数値
-`8`, `1.6` など、直接スクリプト上に数値を書き込んで計算に使えます。  
-蒼空では整数と小数点数に明確な区別はありません。`1`を`2`で割ると0.5です。`1`と`1.0`は同じ意味です。
+Literals that can be used in Aosora are as follows.
+## Numbers
+You can write numbers directly in the script, such as `8`, `1.6`, etc., and use them for calculations.  
+In Aosora there is no distinction between integers and decimal numbers. If you divide `1`by `2`, the result is 0.5. `1` and `1.0`mean the same thing.
 ```
 function Test {
-    // 自由に計算できます
+    // You can calculate freely
     local v = 1.2 + 1.8;
     return v + 15;
 }
 ```
-## 文字列
-文字列は`" "`で囲んだ任意の内容です。
+A string is any content enclosed in `" "`.
 
-### 文字列への埋め込み
-文字列内に `{ }`で囲んだ式を書くと、計算結果が文字列内に埋め込まれます。  
-トークブロック内でも同じように埋め込みを使えます。
+### Embedding in strings
+If you write an expression enclosed in `{ }` within a string, the result of the calculation will be embedded in the string.  
+You can also use embedding within talk blocks.
 ```
 local a = 123;
-local str = "数値は{a + 27}";   // 数値は50
+local str = "The number is {a + 27}";   // The number is 50
 ```
 
-### ブロックの埋め込み
-パーセントつきの中括弧 `%{ }` で囲むと、文字列内にコードブロックを入れることができます。ただし、こちらは結果を返しても文字列化はされません。主にトークブロック内で処理を行いたいときに使用します。
+### Embedding in blocks
+Code blocks can be placed within strings by enclosing them in curly braces with a percent symbol %{ }. However, the result will not be converted to a string. This is mainly used when you want to perform processing within a talk block.
 ```
 talk Talk {
   %{
     local a = 1234;
   }
-  今月のお小遣いは{a}円だよ！
+  This month's allowance is {a} yen!
 }
 ```
 
-### 生文字列
-`' '`で囲んだ範囲の文字列は、埋め込みを行いません。
+### Raw strings
+Strings enclosed within `' '` do not perform embedding.
 
-### エスケープ
-プログラミング言語によっては`\`をエスケープ文字として特殊な効果をもつようにしたものがありますが、蒼空ではさくらスクリプトとして使うためエスケープの効果が無いです。  
-エスケープ文字自体が存在していません。
+### Escaping
+In some programming languages, `\` is a special character that is used for escaping. In Aosora, it is used for SakuraScript, so there is no escape effect.
+There is no escape character.
 
-### バッククォート
-`` ` ` `` は `" "`と同じ機能をもつ代替です。  
-エスケープ文字がないので、どちらかでかこんだ中でどちらかを使いたい場合はもう片方を使うようにします。
+### Backquotes
+`` ` ` `` is an alternative with the same function as `" "`.  
+Since there is no escape character, if you want to write one of the two, enclose it in the other.
 
-## 真偽値
-そうかそうでないか、yesかnoか、ありかなしか、などの２つを示すのが`true`と`false`です。
-if文などの分岐でよく使います。
+## Booleans
+It can be one of two things, `true` or `false`, which mean something like "yes" or "no".  //TODO i'm really iffy on this one... google and firefox are both giving me weird output
+It is often used for branches, such as "if" statements.
 
 ## null
-値が無いことを示します。たとえば`local`文でローカル変数をつくっても中に何もいれていなければ、この`null`が入っていることになります。
+It indicates that there is no value. For example, if you create a local variable with a `local` statement, but put nothing inside it, then the value will be `null`. //TODO i would like to check this one also, I added a few words here to help it make sense...

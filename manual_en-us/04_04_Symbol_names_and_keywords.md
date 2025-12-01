@@ -1,19 +1,19 @@
-# シンボル名とキーワード
-シンボル名とは、変数や関数など、スクリプトを書くときに使える名前のことです。
-キーワードは `local` や `if` など、蒼空が使うと決めている特別な単語で、これらと同じシンボル名はつかえません。
+# Symbol names and keywords
+A symbol name is a name that can be used when writing a script, such as for variables and functions.
+Keywords are special words used by Aosora, such as `local` and `if`, and symbols cannot use these names.
 
-# シンボル名に使用可能な文字
-* 半角英数（ただし数値から開始は不可）
-* _ @
-* その他日本語などマルチバイト文字
+# Characters that can be used in symbol names
+* Half-width alphanumeric characters (except that the first character cannot be a number)
+* _ and @
+* Other multi-byte characters such as Japanese characters
 
-_と@以外の殆どのASCII記号類を明示的に使用不可としている形です。
+Most ASCII symbols other than _ and @ are explicitly prohibited.
 
-キーワードはプログラム的に認識されるワードなので、同じ名前のシンボルは使えません。予約オブジェクトはあらかじめ存在するグローバル変数といえます。こちらも上書きしてはいけません。（メンバは操作可能）
+Keywords are programmatically recognized words, so symbols with the same name cannot be used. Reserved objects are pre-existing global variables. These also must not be overwritten. (Their members can be operated instead.)
 
-# キーワード
+# Keywords
 
-実際には動作しないものや、使用できてしまうものもありますが、現在はこれらをキーワードとして予約しています。色々変わるかもしれません。
+The following are currently reserved as keywords. Some don't actually work, and some may be made available for use. It may change a lot in the future.
 ```
 talk function word for while if else break continue
 return local const true false try catch finally throw class member
