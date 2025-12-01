@@ -1,39 +1,37 @@
 # unit.std.File
-ファイルシステムアクセスの機能です。  
-セキュリティの観点からSecurityLevelがLocalではないSHIORIリクエストではすべて失敗します。  
-パスは空文字ではない文字列を入力して下さい。そうでない場合は例外をスローします。
+This is a file system access function.  
+For security reasons, all SHIORI requests where the SecurityLevel is not "Local" will fail.  
+Please enter a non-empty string for the path. Otherwise, an exception will be thrown.
 
 ```
 local str1 = File.ReadAllText("test.txt");
 local str2 = File.ReadAllText("test.txt", "Shift_JIS");
-```
-File.ReadAllText() はテキストファイルを読み込んでその内容を文字列で返します。失敗するとnullが返ります。  
-読み込むファイルがUTF-8ではない場合は文字コードの指定が必要です。（現状Shift_JISのみ）
+File.ReadAllText() reads a text file and returns its contents as a string. If it fails, it returns null.  
+If the file being read is not UTF-8, you must specify the character encoding. (Currently, only Shift_JIS is supported.)
 
 ```
-File.WriteAllText("test.txt", "てすと");
-File.WriteAllText("test.txt", "てすと", "Shift_JIS");
+File.WriteAllText("test.txt", "Test");
+File.WriteAllText("test.txt", "Test", "Shift_JIS");
 ```
-File.WriteAllText() はテキストファイルを書き込む関数です。成否がtrue/falseで返ります。  
-同名のファイルは上書きするので注意してください。  
-Shift_JIS で書き込みたい場合は文字コードを指定します。
-
+File.WriteAllText() is a function that writes a text file. It returns true/false to indicate success or failure.  
+Please note that files with the same name will be overwritten.  
+To write in Shift_JIS, specify the character encoding.
 ```
 File.Move("test.txt", "test2.txt");
 File.Copy("test.txt", "test2.txt");
 ```
-File.Move(), File.Copy() はファイルを移動/リネームまたはコピーする関数です。移動元、移動先の順で書きます。成否がtrue/falseで返ります。  
-移動先ではファイルを上書きするので注意してください。
+File.Move() and File.Copy() are functions that move, rename, or copy files. Write the source and destination in that order. A true/false will be returned to indicate success or failure.  
+Please note that the file at the destination will be overwritten.
 
 ```
-File.Exists("test.txt");  // 存在するか
-File.IsFile("test.txt");  // ファイルか
-File.IsDirectory("test.txt"); // フォルダか
+File.Exists("test.txt");  // Does it exist?
+File.IsFile("test.txt");  // Is it a file?
+File.IsDirectory("test.txt"); // Is it a folder?
 ```
-これらの関数は指定したパスがフォルダ(ディレクトリ)もしくはファイルか、そもそも存在するかをtrue/falseで返します。
+These functions return true/false to indicate whether the specified path is a folder (directory) or file, and whether it exists at all.
 
 ```
 File.CreateDirectory("test/test");
 ```
-File.CreateDirectory() はフォルダを作ります。成否がtrue/falseで返ります。  
-指定したフォルダに親フォルダがない場合は、親フォルダも自動的につくります。
+File.CreateDirectory() creates a folder. It returns true/false to indicate success or failure.  
+If the sepcified folder does not have a parent folder, the parent folder will be created automatically.

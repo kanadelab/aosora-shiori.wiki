@@ -1,26 +1,26 @@
-# ユニットファイル
-ユニットを使ってスクリプトを別機能としてまとめても、それが複数あれば使うときに ghost.asproj にそれだけ書かないといけないのは煩雑です。  
-そんなときはユニットファイルを使いましょう。
+# Unit files
+Even if you use units to group scripts into separate functions, having multiple units means you have to write each one individually in ghost.asproj when using them, which is cumbersome.  
+In such cases, use unit files.
 
-ユニットファイルは `.asunit` 拡張子で用意して、別のファイルに ghost.asproj の内容を切り分けられます。  
-たとえば file.asunit を用意して、こんなふうにスクリプトを列挙してみます。
+Unit files are created with the `.asunit` extension, and allow you to separate the contents of ghost.asproj into different files.  
+For example, create a file called file.asunit and list the scripts like this:
 ```
 file1.as
 file2.as
 file3.as
 ```
 
-ghost.asproj では `unit` を使ってユニットファイルを指定します。
+In ghost.asproj, specify the unit file with `unit`.
 ```
 unit,file.asunit
 ```
 
-こうすることで、ghost.asproj に file.asunit に書いた内容が取り込まれるので、file ユニットを他のゴーストに適用するときは asprojに書く内容が少なくてすみます。
+By doing this, the contents of file.asunit will be imported into ghost.asproj, so when applying the file to other ghosts, less content needs to be written in asproj.
 
-* `unit,ファイル名` で指定したユニットファイル内では、ファイル名を書いてスクリプトをロードする指定をするほか、`unit,ファイル名`でさらに別のユニットを指定できますが、それ以外の設定はできません。
-  * ユニットファイルが asproj側の特殊な設定を書き換えられないように保護するためです。
-* ユニットファイル内に記載するファイルパスは、ユニットファイルがあるフォルダからの相対パスになります。
-  * ユニットをフォルダわけするときに便利かもしれません。
-* 機能自体はファイルの読み込み指定なので、直接的にはユニットとは関係していません。
-  * 異なるユニットを１つのユニットファイルをまとめたり、main ユニットをユニットファイルに書いたりしても支障はありません。
-* 同じスクリプト・ユニットファイルを全体で複数回指定された場合でも多重ロードはしません。
+* Within a unit file specified by `unit,(file name)`, you can specify the filename of scripts to load, or further specify another unit with `unit,(file name)`, but you cannot configure anything else.
+  * This is to prevent the unit file from overriding special settings on the asproj side.
+* File paths specified within a unit file are relative paths from the folder containing the unit file.
+  * This may be useful when organizing units into folders.
+* The function itself is a file loading specification, so it is not directly related to units.
+  * There is no harm in combining different units into one unit file, or writing the main unit into a unit file.
+* Even if the same script/unit file is specified multiple times throughout the project, it will not be loaded multiple times.

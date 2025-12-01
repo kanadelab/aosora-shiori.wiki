@@ -1,33 +1,33 @@
 
-# 例外
-例外は一般的なプログラミング言語に存在するエラー処理のシステムを参考にした仕組みです。  
-aosora 上でゴースト起動後になんらかの問題が発生したとき（構文エラーなどによる読み込み失敗以外で）「例外」を発生させ、「実行時エラー」をゴーストのバルーンに表示します。
+# Exceptions
+Exceptions are a mechanism modeled after the error handling systems found in common programming languages.  
+When a problem occurs after launching a ghost on Aosora (other than a load failure due to syntax errors, etc.), an "exception" is raised and a "runtime error" is displayed in the ghost's balloon.
 
-例外を正しく処理することで、必要に応じて処理を続行したりユーザに「実行時エラー」を見せずに済ませたり、スクリプト上で任意に「例外」を発生させることができます。
+By handling exceptions correctly, you can continue processing as needed, avoid showing the "runtime error" to the user, or deliberately trigger an "exception" within your script.
 
-## 例外・エラーの原則について
-aosora は原則として、プログラミングの知識が豊富ではない方でも使いやすいように作っています。  
-「処理に失敗した」場合は原則として例外ではなく、戻り値で情報を返す関数ではnullを返したり、戻り値でその成否を返したりするようにしてあります。  
-引数の内容を明らかに誤っていたり、数が不足しているような「使い方の間違い」では例外を送出しています。
+## Principles of exceptions and errors
+Aosora is designed to be easy to use even for those without extensive programming knowledge.  
+As a general rule, "processing failure" is not an exception, and functions that return information via a return value will return "null" or indicate success/failure through the return value.  
+Exceptions are only thrown when the argument content is clearly incorrect or when the number of arguments is insufficient.
 
-これは機能を正しく使っている限りは極力例外を発生させないことで、本節の知識がなくてもひととおりの処理を書けるよう配慮しているためです。
+The approach is to minimize exceptions as long as the functions are used correctly, allowing users to write basic processing without requiring the knowledge covered in this section.
 
-## 例外を発生させる
+## Raising an exception
 
-プログラムから例外を発生させたい場合、`throw`文のあとに例外オブジェクトを書きます。  
-値を渡すところは`return`文と似ています。  
-ただしここで渡せるのは Errorクラスとその継承クラスの実体だけです。下記の例では Error クラスを new で作成しています。（クラス、new はクラスの説明をどうぞ）
+To raise an exception from a program, write an exception object after the "throw" statement.  
+Passing a value is similar to the `return` statement.  
+However, only instances of the Error class and its subclasses can be passed here. In the example below, the Error class is created using "new". (For "class" and "new", please refer to the class documentation.)
 ```
 function Test {
   throw new Error();
 }
 ```
-このようにすると、`throw` 文が実行されたタイミングで処理を中断して「実行時エラー」を発生させます。
+Doing this will interrupt processing and cause a runtime error when the `throw` statement is executed.
 
-なんらかのエラーメッセージをつけることもできます。  
-ところで下記は悪い例です。何が問題かを通常は示すといいでしょう。
+You can also add an error message.  
+By the way, the following is a bad example. It's usually a good idea to indicate what the problem is.
 ```
-throw new Error("エラーです！");
+throw new Error("Error!");
 ```
 
 また、例外はクラスなので継承によってオリジナルの例外をつくることもできます。  
@@ -39,44 +39,43 @@ class MyError : Error {
 }
 ```
 
-## 例外を処理する
-発出された例外は、適切に処理することで実行時エラーの表示を出すことなく秘密裏に処理することができます。  
-下記のように `try - catch' 構文を使います。
+## Handling exceptions
+By handling thrown exceptions appropriately, you can handle them quietly without displaying a runtime error.  
+Use the `try - catch' syntax as shown below.
 
-try と catch はセットでつかいます。  
-try ブロックのなかで例外が発生すると、実行時エラーと同様にその場で処理をやめるのですが、実行時エラーにするかわりに catch ブロックの処理を行います。  
-try ブロックのなかで呼び出された関数で例外が発生しても同様で、最も内側にあるtryブロックに対応するcatchブロックの処理だけを行います。
-例外が発生しなかったら、catch ブロックの処理は行われません。
+The "try" and "catch" statements are used as a pair.  
+If an exception occurs within the "try" block, execution stops immediately, similar to a runtime error. However, instead of triggering a runtime error, the "catch" block's code is executed.  
+The same is true if an exception occurs in a function called in a "try" block; only the "catch" block corresponding to the innermost "try" block is processed.
+If no exception occurs, the "catch" block's code will not be executed.
 ```
 try {
   local isError = true;
   if(isError){
     throw new Error();
   }
-  return "エラーは起きませんでした";
+  return "No errors occured";
 }
 catch (err) {
-  return "{err.ToString()} というエラーがおきました。";
+  return "{err.ToString()} An error occurred.";
 }
 ```
 
-この例では isError 変数をかえるとエラーではない場合の try ブロックの return を使ったり、エラーで処理を中断して catchブロックの return を使ったりします。 
-`catch (err) { }` は err の箇所は指定した名前でローカル変数を作って、そこにエラーの内容を書き込んでくれます。いらなければ　`catch { }`とすることもできます。
-いずれにしても、「実行時エラー」にはなりません。
+In this example, changing the "isError" variable allows you to use the "return" statement in the "try" block when there is no error, or terminate processing with an error and use the "return" statement in the "catch" block. 
+`catch (err) { }` creates a local variable named "err" and assigns error content to it. If you don't need it, you can just write `catch {}` instead.
+Either way, there will be no "runtime error".
 
-もし例外があってもなくてもやりたい処理があるかもしれません。その場合は finally ブロックを使います。  
-try ブロックを例外なく終えた場合、もしくは例外があって catch ブロックを実行終えたときに実行します。  
-特殊な点として、いずれかのブロックで return 文を使ったときでも、finally ブロックを実行してから関数を離脱します。
+You may have processing that you want to perform whether an exception occurs or not. In that case, use a "finally" block.  
+It is executed when the "try" block finishes without an exception, or when an exception occurs and the "catch" block finishes executing.  
+A special feature is that even if you use a return statement in either block, the "finally" block is executed before leaving the function.
 ```
 try {
 }
 catch(err) {
 }
 finally {
-  // ここでなにかする
+  // Do something here
 }
 ```
 
-その他のポイント
-* catch ブロックで例外を再スローすることもできます。`throw err;` とすればいいです。
-  * この場合、更に上位の try - catch によって処理されるか、処理されなければ実行時エラーになります。
+* You can also re-throw exceptions within a "catch" block. Simple use `throw err;`.
+  * In this case, it will be handled by a higher-level "try - catch", or if it is not handled, it will result in a runtime error.

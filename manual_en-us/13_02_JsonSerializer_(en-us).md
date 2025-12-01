@@ -1,15 +1,15 @@
 # unit.std.JsonSerializer
-aosora のデータをjson文字列と相互に変換します。  
-セーブデータと同じ仕組みを使っているので、変換・復元できるかどうかはセーブデータと同じルールになります。
+Converts Aosora data to and from JSON strings.  
+It uses the same mechanism as save data, so conversion and restoration are subject to the same rules as save data.
 
 ```
 local str = JsonSerializer.Serialize(obj);
 ```
-JsonSerializer.Serialize() は json文字列にaosoraのデータを変換します。  
-javascriptの JSON.stringify() に似ています。
+JsonSerializer.Serialize() converts Aosora data into a JSON string.  
+It is similar to JavaScript's JSON.stringify().
 
 ```
 local obj = JsonSerializer.Deserialize(str);
 ```
-JsonSerializer.Deserialize() は json文字列をaosoraのデータに変換します。失敗するとnullを返します。  
-javascriptの JSON.parse() に似ています。
+JsonSerializer.Deserialize() converts a JSON string to Aosora data. It returns null if it fails.  
+It is similar to JavaScript's JSON.parse().

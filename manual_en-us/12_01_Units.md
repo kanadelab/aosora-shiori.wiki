@@ -1,8 +1,8 @@
-# ユニット
-ユニットはほかのプログラミング言語でいう名前空間やパッケージに該当する機能です。aosoraはパッケージ管理のような概念がなく、動的な言語のため名前空間というのも違う気がしたので独自に `unit` というキーワードを定義しています。
+# Units
+Units are a feature equivalent to namespaces and packages in other programming languages. Aosora doesn't have a concept like package management, and because it's a dynamic language, namespaces didn't seem right. So, I defined my own keyword, "unit".
 
-里々はすべての辞書の単語群や文が同等に扱われるため、他人の辞書を借りて何か作るときには必ずそれと自分の辞書と名前が被る箇所がないか確認しないといけませんでした。
-aosora はファイルごとに「ユニット」を指定しておおきく種類分けをすることができるので、誰かに貸せるようなコードは自分のオリジナルの「ユニット」名をつけることでほかの人と関数名などが被ることを最小限におさえることができます。
+In Satori, all dictionary words and sentences are treated equally. Therefore, when borrowing someone else's dictionary to create something, you always have to check for name conflicts between that dictionary and your own.
+Aosora allows you to specify a "unit" for each file, allowing you to broadly categorize files. This means code you want to share with others can be given its own original "unit" name, minimizing conflicts with function names and such in other people's code.
 
 ```
 unit myunit;
@@ -12,11 +12,11 @@ function MyFunc {
 }
 ```
 
-`unit` キーワードに続けてユニット名、セミコロンでユニット名を指定します。
-ユニットを指定できるのはファイルごとに１回だけで、ファイルのもっとも外側の部分でないといけません。
+Specify the unit name after the "unit" keyword, followed by a semicolon.
+A unit can only be specified once per file, and it must be in the outermost part of the file.
 
-上記のように書くことで、MyFunc関数は「myunitユニットのMyFunc関数」ということになります。
-ここで別ファイルを用意してみます。
+Writing it as above, the MyFunc function will become "the MyFunc function in the myunit unit".
+Now let's prepare another file.
 
 ```
 talk OnMouseDoubleClick {
@@ -28,11 +28,11 @@ function MyFunc() {
 }
 ```
 
-今度は別ファイルにさきほどと同じ名前の MyFunc関数があります。  
-ただし、OnMouseDoubleClick から呼び出されるのはこのファイルのMyFunc関数になります。  
-「myunitユニットのMyFunc関数」はmyunit というユニット（区分け）の中にあるので、このMyFuncとは明確に区別されます。
+Now there is a MyFunc function with the same name in a different file.  
+However, the MyFunc function in this file is the one that will be called by OnMouseDoubleClick.  
+The "MyFunct function in the myunit unit" is located within a unit (or compartment) named myunit, so it is clearly distinguisted from this MyFunc.
 
-myunitのMyFuncを呼び出す場合、このように書きます。
+To call myunit's MyFunc, write it like this:
 
 ```
 talk OnMouseDoubleClick {
@@ -40,15 +40,15 @@ talk OnMouseDoubleClick {
 }
 ```
 
-`unit.myunit` で myunit というユニットを示し、その中のMyFuncを呼び出しています。  
-このように「別のユニットの何かを触る」ために unitキーワード経由で触らないといけないために名前かぶりのリスクを減らすことができます。
+`unit.myunit` refers to the unit called myunit, and calls MyFunc within it.  
+This approach reduces the risk of name collisions because accessing elements in another unit requires using the "unit" keyword.
 
-## 暗黙のmainユニット
-上記のコードや、aosora 0.1世代のコードも unit は指定していませんでした。  
-この場合、暗黙のうちに main ユニットに配置されることになります。つまり、先ほどのコードは下記のコードと同じです。
+## Implicit "main" unit
+The code above and code from the Aosora 0.1 generation did not specify a unit.  
+In this case, it is implicitly placed in the "main" unit. In other words, the code above is equivalent to the code below.
 
 ```
-unit main; // かかなくてもいい
+unit main; // This is not necessary
 
 talk OnMouseDoubleClick {
   \s[0]{MyFunc()}
@@ -59,93 +59,93 @@ function MyFunc() {
 }
 ```
 
-ここでは MyFunc を unit.main.MyFunc() と呼び出すこともできます。（mainユニット外からはこの呼び出し方を使います）
+Here, MyFunc can also be called as unit.main.MyFunc(). (This is the calling method used outside the main unit.)
 
-main ユニットには重要な特徴が２つあるので、ユニットを使う場合は覚えておいてください。
-* ユニット名を指定しないスクリプトは main ユニットに配置される
-* SHIORI Event は main ユニットの関数またはトークを呼び出す
+The main unit has two important characteristics to keep in mind.
+* Scripts that do not specify a unit name are placed in the main unit
+* SHIORI Events call functions or talks in the main unit
 
-２番目の特徴も重要です。誰かに貸すコードが SHIORI Event を受信しないといけないとして、借りるゴーストが同じSHIORI Event を使っていると困ったことになります。
-そうならないように、main ユニット以外ではSHIORI Event を受けられないようにしています。
+The second feature is very important. If code you share with someone needs to receive SHIORI Events, it would cause problems if the receiving ghost also uses the same SHIORI Event.
+To prevent this from happening, SHIORI Events cannot be received outside the main unit.
 
-そうはいっても、選択肢 `\q[]` タグを使うような場合など、SHIORI Eventを受信しないと困る場合がありますが… その場合はmainユニットに展開すれば良いです。
+That said, there are cases where you need to receive SHIORI Events, such as when using the `\q[]` selection tag. In those cases, simply deploy it to the main unit.
 ```
 unit myunit;
 function OnMouseDoubleClick {
- //何かする
+ //Do something
 }
 
-//mainユニットの変数に書き込む
+//Write to a variable in the main unit
 unit.main.OnMouseDoubleClick = OnMouseDoubleClick;
 ```
 
-このようにすれば、main ユニットのOnMouseDoubleClickに別ユニットの任意の変数を書き込むことができます。こうすると独自のイベント名なら問題ないかもしれませんが、OnMouseDoubleClick のようなよく使うイベントを勝手に書き換えられては使う側は困るかもしれません。
+This way, you can write any variable from another unit to the main unit's OnMouseDoubleClick event. While this might not be a problem for custom event names, arbitrarily overriding commonly used events like OnMouseDoubleClick may cause problems for users.
 
-下記のように、Setup 関数を呼び出した場合だけmainユニットを上書きするなど、上書きするしないを使う側が制御できると良いかもしれません。  
-また、この場合、使う側が上書きしたくないと考えるなら `unit.myunit.OnMouseDoubleClick` を別途適切なタイミングで呼び出してもらうことも選択肢になりそうです。
+It might be preferable if the user could control whether or not to override the main unit, such as by only overriding when the Setup function is called, as shown below.  
+Also, in this case, if the user does not want to override, calling `unit.myunit.OnMouseDoubleClick` separately at an appropriate time could also be an option.
 ```
 unit myunit;
 
 function OnMouseDoubleClick {
- //何かする
+ //Do something
 }
 
 function Setup {
-  //mainユニットの変数に書き込む
+  //Write to a variable in the main unit
   unit.main.OnMouseDoubleClick = OnMouseDoubleClick;
 }
 ```
 
-最後に、自作のユニット名には `system`, `std` は避けてください。  
-これらは aosora 側の機能が配置されているので、それらとは競合しないようにしたほうがいいためです。
+Finally, avoid using `system` or `std` in your own unit names.  
+These names are reserved for built-in Aosora functionality, so it's best to avoid conflicts with them.
 
-## use 指定によるユニット名省略
-ほかのユニットの機能を呼び出すために毎回 unit.myunit.～ と書くのはちょっと面倒なので、省略できる手段があります。
-use に続けてユニット名を書けば、unitキーワードを省略して直接 myunit からアクセスできます。
+## Omitting unit names with "use"
+Writing unit.myunit.X every time you want to call the functionality of another unit can be a bit tedious, so there's a way to abbreviate it.
+By specifying the unit name after the "use" directive, you can access "myunit" directly without the "unit" keyword.
 ```
 use myunit;
 
 myunit.Setup();
 ```
 
-useでは「ユニット」のほかに「ユニット内の何か」までを指定できるので、`myunit.Setup` と指定すれば Setup 関数をそれまでの `unit.myunit` を省略することができます。  
-ただしuseが使える範囲は「ユニット内の何か」までで、「ユニット内の連想配列のある要素」といった指定はできません。
+In addition to "units", you can also specify "something within a unit". Therefore, specifying `myunit.Setup` allows you to omit the `unit.myunit` prefix when calling the "Setup" function.  
+However, the scope of "use" is limited to "something within a unit". You cannot specify things like "a certain element of an associative array within a unit".
 ```
 use myunit.Setup;
 
 Setup();
 ```
 
-アスタリスクを使えば指定ユニット内のすべての要素をそのまま呼び出せるようになります。
+Using an asterisk will call all elements within the specified unit as-is.
 ```
 use myunit.*;
 
 Setup();
 ```
 
-省略すればするほど、記述の量を減らすことができますが、どのユニットの機能を呼び出しているか自分でよくわからなくなることは避けたほうがいいです。
-よく使うものに絞って省略するようにするといいでしょう。
+The more you omit, the less you'll have to write, but you should avoid getting to the point where you can't tell which unit's functions you're calling.
+It's best to limit omissions to frequently used elements.
 
-その他注意点
-* use が使えるのはunit指定と同様にファイルの一番外側だけです。
-  * use はそのファイルで全体に影響します。
-* main ユニットで `use myunit.*;` などと記載した場合でも、SHIORI Eventによって myunit ユニットの関数が直接呼び出されるわけではありません。
-  * そのファイル内の記述を簡略化するだけのためです。
-* すべてのスクリプトで暗黙のうちに `use system.*;` 相当の指定が入っています。
-  * Shiori.Reference[0] などで使う Shiori は、正確には system ユニットに属し unit.system.Shiori で呼び出せますが、これによってaosora0.1と同様に使用できます。
-* すべてのスクリプトで暗黙のうちに `use (そのファイルのユニット名).*` 相当の指定が入っています。
-  * 自分自身のユニットに対して unit.～ と長々と書く必要はないのはこのためです。
-* use によって、ほかのユニットと関数の呼び出し名が被ってしまった場合、先に use されているほうが優先されます。
-  * 順番によらずアスタリスクを使わない指定はアスタリスクを使った指定よりも優先度が高いです。
-    * このあたりの優先ルールはわかりにくく、見直す可能性もあるので、名前が被る可能性のある運用は避けるようにしてください。
-  * 同じ呼び出し名になるといっても、このようにどれかを選んで呼び出すので、「統合された上でその中からランダム」という呼び出し方にはなりません。
+Other points to note
+* As with the "unit" specification, "use" can only be used at the outermost part of a file.
+  * "use" affects the entire file.
+* Even if you write `use myunit.*;` in the main unit, SHIORI Events will not directly call the functions in the "myunit" unit.
+  * It is only to simplify the descriptions in that file.
+* All scripts implicitly include the equivalent of `use system.*;`.
+  * The "Shiori" used in Shiori.Reference[0], etc., actually belongs to the "system" unit and can be called with unit.system.Shiori, allowing it to be used in the same way as in Aosora0.1.
+* All scripts implicitly include the equivalent of `use (the unit name of the file).*;`.
+  * This is why you don't need to write the lengthy unit.X for your own unit.
+* If a function call name conflicts with another unit's function call name due to "use", the one that was used first takes precedence.
+  * Regardless of the order, specifications without an asterisk have higher priority than specifications with an asterisk.
+    * The priority rules in this area are difficult to understand and may be subject to revision, so please avoid operations that may result in name conflicts.
+  * Even if they share the same call name, since one is selected to call as shown here, it does not become a "call method that combines them and then selects randomly from among them".
 
-## 階層化ユニット
-ユニットはピリオドで階層化（ユニットのなかに別なユニットをもつ）ができます。
+## Hierarchical units
+Units can be nested hierarchically (units containing other units) using periods.
 
-このようなユニット指定をすると、「myunitユニットの中のinternalユニット」という指定になります。  
-階層ユニットのスクリプト内では、`myunit.internal` ユニット以外にも親階層の `myunit` ユニットも暗黙の `use` 設定が入ります。
+Specifying a unit in this way will result in a statement like "the 'internal' unit within the 'myunit' unit".
+Within the script of a nested unit, the `use` setting will include not only the `myunit.internal` unit but also the parent `myunit` unit.
 ```
 unit myunit.internal;
 ```
-外から使う機能、内部でだけ使う機能の分離などにいいかもしれません。
+This may be useful for separating functions that are used externally and functions that are only used internally.

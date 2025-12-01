@@ -1,8 +1,8 @@
-# クラス
-一般的なオブジェクト指向言語に搭載されている、クラス機能をちょっとかじった程度の機能があります。
-そういった言語を触ったことがある人には理解しやすいかもしれませんが、少しこみいった機能になっています。
+# Classes
+There is a limited version of the class functionality found in typical object-oriented languages.
+It may be easy to understand for those who have used such languages, but it is a somewhat complex feature.
 
-クラスは簡単に言えば連想配列と関数を組み合わせたもので、処理とデータをセットにすることができます。
+Simply put, a class is a combination of an associative array and a function, and allows you to set processes and data together.
 ```
 class MyClass {
   init {
@@ -15,12 +15,12 @@ class MyClass {
 }
 ```
 
-まず、クラスの記述は class キーワードとそのクラスの名前に続けて、中括弧で囲んだ中で行います。
-`init { }` は関数によく似ていますがコンストラクタといって、newキーワードでクラスの実体を作ったときに呼び出されます。関数と同じで引数をつけることもできます。何もしたくない場合は書かなくても構いませんが、たいていの場合クラスの最初の状態（数字をゼロにしておくとか）のために使うことが多いです。
+First, a class is written using the "class" keyword followed by the name of the class, enclosed in curly braces.
+`init { }` is similar to a function, but it is called a constructor, and is called when an instance of the class is created using the "new" keyword. Like functions, it can accept arguments. If you don't want to do anything you may omit it, but in most cases it is used to set the initial state of the class (such as setting a number to zero).
 
-そのほか関数やトークを書けます。
+You can also write functions and talks.
 
-使うときは、`new MyClass()` のようにnewキーワードを使って、クラス名を関数のように呼び出します。ここでさきほどの init が呼ばれるので、必要であれば引数を書くことができます。これでクラスの実体（インスタンス）ができるので、連想配列と同じように中身を参照して変数を取得したり関数を呼び出したりすることができます。
+When using it, use the "new" keyword, such as `new MyClass()`. This invokes the earlier "init" method, and arguments can be written if necessary. This creates an instance of the class, and you can access its contents, obtain variables, and call functions in the same way as an associative array.
 ```
 function TestFunc {
   local obj = new MyClass();
@@ -30,11 +30,11 @@ function TestFunc {
 
 ```
 
-## thisキーワード
-たびたび登場していた this は、キーワードです。クラスの実体を示すものです。
+## "this" keyword
+The keyword "this", which has appeared many times in this text, is a keyword that indicates an instance of a class.
 
-下記の例では２個のMyClass() をつくりました。それぞれ別物の中身を有しています。
-objAでAddCount()を使っていますが、このとき AddCount 関数の this には objA が割り当てられます。
+In the example below, two MyClass() instances are created, each with different content.
+When AddCount() is called on objA, the "this" keyword within the AddCount function is assigned to objA.
 ```
 local objA = new MyClass();
 local objB = new MyClass();
@@ -42,11 +42,11 @@ local objB = new MyClass();
 objA.AddCount();
 ```
 
-プログラミングに詳しい方は、言語によってthisキーワードを省略できるものがあることを知っているかもしれません。
-aosora はthisキーワードを省略できないタイプの言語です。
-## 継承とオーバーライド
-クラスは継承によって拡張できます。
-クラスを用意するときに、クラス名に続けてコロンと継承元のクラスを指定することで継承ができます。継承すると機能の追加と上書きができます。
+Those familiar with programming may know that in some languages the "this" keyword can be omitted.
+Aosora is a type of language in which the "this" keyword cannot be omitted.
+## Inheritance and Overriding
+Classes can be extended through inheritance.
+When creating a class, you can inherit by specifying the class name followed by a colon and then the class to inherit from. Inheritance allows you to add functionality and override existing methods.
 
 ```
 class MyClass2 : MyClass {
@@ -56,12 +56,12 @@ class MyClass2 : MyClass {
 }
 ```
 
-MyClass2 では MyClass を拡張しているため、MyClassのコンストラクタは自動的に実行されて this.count を 0 にします。
-ただし AddCount() は MyClass と同じ関数で用意しているので上書き扱いなり、MyClass の AddCount() ではなくこちらが呼ばれて10増えます。
+Because MyClass2 extends MyClass, the MyClass constructor is executed automatically and sets this.count to 0.
+However, because AddCount() is the same function that is found in MyClass, it is treated as an override and is called instead of MyClass's Addcount(), incrementing the count by 10.
 
-関数は上書きしますがコンストラクタは上書きせず、継承元→継承先の順でそれぞれが呼ばれます。
-継承元のコンストラクタが引数を必要としている場合は、init の後に`: base(...)` という感じでbase と引数リストを書けばその内容で親クラスのコンストラクタが呼び出されます。
-`: base(...)` を書かない場合や、コンストラクタ自体を省略すると、親クラスのコンストラクタには何も渡されません。
+Functions can be overridden, but constructors cannot. Constructors are called in the order of the parent class, then the inherited class.
+If the parent constructor requires arguments, you can write "base" and an argument list after "init", like `: base(...)`, and the parent class constructor will be called with those arguments.
+If you omit `: base(...)` or omit the constructor itself, nothing will be passed to the parent class's constructor.
 ```
 class MyClass3 : OtherClass{
   init(arg) : base(arg) {
@@ -70,5 +70,5 @@ class MyClass3 : OtherClass{
 }
 ```
 
-## クラス使用の注意点
-クラス実体はセーブデータに格納できないため注意して下さい。 
+## Important note on class usage
+Please note that class entities cannot be stored in save data.

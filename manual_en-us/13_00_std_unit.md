@@ -1,3 +1,3 @@
-# std ユニット
-std ユニットを新規追加して、system ユニット（従来からある TalkTimer などが所属する）よりもゴースト開発的に優先度が下がる機能群を配置するようにしてあります。  
-system ユニットと違って暗黙のuse指定が入らないのでunitキーワード経由で使うか、使うファイルでuseを書くと良いです。
+# std unit
+A new "std" unit has been added to accomodate functionality that is less critical for ghost development than the "system" unit (where components like TalkTimer reside).  
+Unlike the "system" unit, it does not have an implicit "use" specification, so it is best to use it via the "unit" keyword or write "use" in the file where you are using it.
