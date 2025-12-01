@@ -1,34 +1,35 @@
-# プロジェクトファイル設定
-ghost.asproj, debug.asproj で設定できる項目は以下のとおりです。  
-* カンマがある行は設定として下記に該当するものがあれば適用します。  
-* そうでない場合はファイル名と解釈して読み込みます。
-* `//` で行コメントができます。（`/* */` によるブロックコメントはサポートしていません）
+# Project file settings
+The following items can be set in ghost.asproj and debug.asproj.  
+* Lines with commas are applied as settings if any of the following settings apply.  
+* Otherwise, it is interpreted as a file name and read.
+* Line comments can be made with `//`. (Block comments with `/* */` are not supported.)
 
-debug.asproj は、開発時のみ用意しておいてデバッグ設定を書き込み、配布時に除外することで開発時だけデバッグ機能を有効にできることを想定して用意しています。
+The debug.asproj file is intended to be used only during development, with debug settings written into it, and then excluded during distribution so that debugging functions can be enabled only during development.
 
-## limit_script_steps,[数値]
-1回のイベントで処理できるスクリプトの内部的な処理量。スクリプト上で無限ループが発生するとゴーストが停止してしまうので、それを防止するために処理量が一定を超えると無限ループとみなして強制的に実行を中断することでSSPを巻き込んで停止することを避けるための設定。  
-デフォルトで十分大きな値(100万)が入っていますが、特に必要があれば変更することもできます。  
-0を指定すると無制限にできますが、推奨しません。
+## limit_script_steps,[number]
+The amount of internal processing of a script that can be handled in a single event. If an infinite loop occurs in a script, the ghost will stop. If the processing volume exceeds a certain amount, it will be considered an infinite loop and the execution will be forcibly interrupted, to avoid SSP stopping.
+The default value (1,000,000) is large enough, but it can be changed if you have a specific need for it.  
+Specifying 0 allows it to be unlimited, but it is not recommended.
 
-## debug,[数値]
-デバッグモード。debug.～ と名前のある設定は、これが有効になっていないと機能しません。  
-0で無効、1で有効。デフォルトは無効。
+## debug,[number]
+Debug mode. Settings named Debug.* will not function unless this is enabled.  
+0 is disabled, 1 is enabled. Disabled by default.
 
-VSCode 拡張からデバッグ起動した場合は自動的に有効になります。
+It is enabled automatically when you start debugging from the VSCode extension.
 
-## debug.logfile.enable,[数値]
-これが有効かつデバッグモードなら、debug.logfile.nameとしてログファイルを作成します。  
+## debug.logfile.enable,[number]
+If it is enabled and in debug mode, it creates a log file as debug.logfile.name.  
 
-ログファイルには `Debug.WriteLine()` などで書き込むことができます。
-0で無効、1で有効。デフォルトで無効です。
+The log file can be written to with Debug.WriteLine(), etc.
+0 is disabled, 1 is enabled. Enabled by default, but not functional by default because debug is disabled by default.
 
-## debug.logfile.name,[ファイル名]
-指定したファイル名でログファイルを生成します。  
-デフォルトは `aosora.log` です
+## debug.logfile.name,[file name]
+Generates a log file with the specified filename. 
+The default is `aosora.log` .
 
-## debug.debugger.runtime,[asproj からの相対パスまたは絶対パス]
-vscode拡張機能からゴーストをデバッグ起動する場合に使用するssp.exeを指定します。
+## debug.debugger.runtime,[Relative or absolute path from asproj]
+Specifies the ssp.exe to use when debugging the ghost from the vscode extension.
 
-デフォルト値は `../../../../ssp.exe` です。  
-これはSSPのデフォルトゴーストのEmilyがインストールされている場所と同じ、`<sspのフォルダ>/ghost/<ゴーストフォルダ>/ghost/master` からSSPを相対的に参照できるパスで、デフォルトのゴーストインストールフォルダの ghost/master に 蒼空 が配置されていれば、無設定でデバッグ起動ができるようになっています。
+The default value is `../../../../ssp.exe` .  
+これはSSPのデフォルトゴーストのEmilyがインストールされている場所と同じ、`<ssp folder>/ghost/<ghost folder>/ghost/master` からSSPを相対的に参照できるパスで、デフォルトのゴーストインストールフォルダの ghost/master に 蒼空 が配置されていれば、無設定でデバッグ起動ができるようになっています。
+//TODO there's a new chunk I can't finish here...
