@@ -2,9 +2,9 @@
 
 First, if an error description appears on the ghost, try to correct it there; only one error can occur per file at a time, and analysis stops when an error occurs, so you will have to fix them one by one and check if it can be started.
 
-蒼空は、スクリプトがすべて解釈できるかチェックしてから起動するので、呼び出されていないトークなどでエラーが起きることもあります。事前にできるだけ問題点を洗い出しておくことをよしとする考え方です。
+Aosora checks whether all scripts can be interpreted before starting, so errors may occur in talks that haven't been called. The idea is to identify as many problems as possible in advance.0
 
-ただ、あんまり細かくテストしているわけではないので
+However, it hasn't been tested thoroughly, so...
 
 * It's correct, but gives an error
 * There's an error, but it loaded anyway, and as a result something else goes wrong
@@ -13,16 +13,15 @@ First, if an error description appears on the ghost, try to correct it there; on
 
 I think these things will happen too. In that case, please contact me.
 
-自分で調べてみるときには、vscodeの拡張機能によるデバッグが有効かもしれません。
+When troubleshooting on your own, debugging using the vscode extension may be helpful.
 
 ## If SSP crashes
 
-SSPがクラッシュした場合、原因は蒼空側にあると思って大丈夫です。スクリプトの記述に問題がある場合も一応クラッシュだけはしないようにするつもりなので、蒼空側で落ちないようにしたいところだと思ってください。
+If SSP crashes, it is safe to assume that the cause is on Aosora's side. Even if there is a problem in the script, I intend to avoid crashes, so please think of it as something I want to prevent from Aosora's side.
 
 ## Strange behavior, difficult to use
 
-普通にゴーストのトークを書いてるはずなのに、おかしな記法でなんとかしないといけないとか、仕様的におかしいのではといった点にお気付きの場合は、ぜひお知らせください。
+If you notice any issues, such as having to use strange syntax when writing normal ghost dialogue, or feel that the specifications are flawed, please let me know.
 
-また、御存知の通り発展途上のSHIORIなので、ちゃんと対応できていない箇所も多々あります。お困りなものなどあればご相談ください。
+Also, as you know, this SHIORI is still in development, so there are many areas where it doesn't handle things properly yet. Please contact me if you have any problems.
 
-//TODO I want to check about half of this...

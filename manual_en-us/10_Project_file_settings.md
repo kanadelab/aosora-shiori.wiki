@@ -31,5 +31,4 @@ The default is `aosora.log` .
 Specifies the ssp.exe to use when debugging the ghost from the vscode extension.
 
 The default value is `../../../../ssp.exe` .  
-これはSSPのデフォルトゴーストのEmilyがインストールされている場所と同じ、`<ssp folder>/ghost/<ghost folder>/ghost/master` からSSPを相対的に参照できるパスで、デフォルトのゴーストインストールフォルダの ghost/master に 蒼空 が配置されていれば、無設定でデバッグ起動ができるようになっています。
-//TODO there's a new chunk I can't finish here...
+This is the relative path to SSP from `<ssp folder>/ghost/<ghost folder>/ghost/master`, which is the same location where the default SSP ghost "Emily" is installed. If Aosora is placed in the ghost/master folder of a ghost at the default ghost installation directory, you can start debugging without any configuration.

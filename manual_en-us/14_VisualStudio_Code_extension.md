@@ -3,7 +3,7 @@ I have also released an extension for VisualStudio Code (vscode). Please check i
 Download "vscode-extension.vsix" from the release, click "..." at the top of the "Extensions" sidebar in vscode, and install it using "Install from VSIX".  
 For now, it is not yet available on vscode's marketplace, but it may be soon.
 
-What it can do.
+What it can do:
 * Syntax highlighting (color coding)
 * Error detection in the editor
 * Send talks to ghosts
@@ -14,8 +14,7 @@ What it can do.
 As a general rule, please use the same version of the vscode extension and aosora.dll.  
 The vscode extension has an equivalent aosora.dll built in, which is used for some functions. This is to match the behavior.  
 
-ある程度言語仕様がかたまってきているので多少バージョンが違っても動くと思いますが、うまくいかない場合はバージョンをあわせてみてください。
-//TODO above is new
+The language specifications have solidified to a certain extent, so it should work even if the versions differ slightly. But if it doesn't work, try matching the versions.
 
 ## Syntax highlighting
 Aosora keywords are color-coded for easy viewing. 
@@ -41,16 +40,15 @@ The mechanism is the same as "Satorite" in Satori.
 
 
 ## Debugging
-vscodeで蒼空のスクリプトをデバッグできます。  
-vscodeの機能はいろいろあるので詳しくは割愛しますが…
+You can debug Aosora scripts in vscode.  
+vscode has many features, so I'll skip the details...
 
-* vscodeのエクスプローラービューでゴーストのフォルダが開かれている状態
-* SSPを起動してない状態
-* asファイルの編集画面
+* With the ghost's folder open in vscode's explorer view
+* Without SSP running
+* In the .as file editing window
 
-で F5 を押し、出てきたリストで「Aosora Debugger」を選択するとゴーストを起動できます。
-asファイルの行番号の左をクリックすると赤い「ブレークポイント」を置けて、そこに処理が来るとその時点で処理を一旦停止して内部の状態を確認することができます。  
-（一時停止中、F5で再開）
+Press F5 and select "Aosora Debugger" from the list that appears to launch the ghost.
+Clicking to the left of a line number in the .as file will place a red "breakpoint". When processing reaches that point, it will pause the processing there, allowing you to inspect the internal state.  
+(If paused, press F5 to resume.)
 
-デフォルトのSSPのゴーストフォルダに入れてない場合や、ghost/master直下にaosora.dll を入れてない場合や、asproj側でSSPの場所を指定する必要があります。
-//TODO this section looks like it got overhauled...
+If the ghost is not placed in SSP's default ghost folder, or if aosora.dll is not placed directly under ghost/master, you will need to specify the location of SSP in the asproj file.
