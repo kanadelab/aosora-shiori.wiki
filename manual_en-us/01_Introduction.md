@@ -11,8 +11,8 @@ It has a function block notation for processing, and a talk block notation for d
 ## What tools are used?
 If you have an environment where you can run ghosts, all you need is a text editor to start development.  
 I recommend VisualStudio Code.
-It has a [[VSCode extension|14_VisualStudio_Code拡張]], which makes development convenient.  
-Of course, if you have a preferred text editor you can choose that instead.
+It has a [[VSCode extension|14_VisualStudio_Code_extension]], which makes development convenient.  
+Of course, if you have a preferred text editor you can use that instead.
 
 ## Please help add more content
 Single-handedly putting together a document that can be understood is very difficult, so any assistance from those willing to help with editing is sincerely appreciated.
