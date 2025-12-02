@@ -1,41 +1,40 @@
 # Shiori
-SHIORI EventのReference情報にアクセスするためのオブジェクトです。  
-代表的な使い方として、`Shiori.Reference[0]` で イベントのReference0 をもってこれます。
+This is an object for accessing the reference information of SHIORI Events  
+A typical usage is to use `Shiori.Reference[0]` to get the Reference0 of the event.
 
 ## Shiori.Reference
-SHIORI Event の Reference 値が線形配列として格納されています。
+The Reference values of a SHIORI Event are stored as a linear array.
 ```
 local r = Shiori.Reference[0];
 ```
 
 ## Shiori.Headers
-SHIORI Event の汎用的なヘッダ情報が連想配列で格納されています。
+General header information of a SHIORI Event is stored in an associative array.
 
 ## Shiori.SaoriValues
-線形配列が格納されています。  
-SAORI として蒼空が使用されている場合に、呼び出し側のSHIORIにValuesとして内容を返します。
+A linear array is stored.  
+When Aosora is used as SAORI, the contents are returned as "Values" to the SHIORI that called it.
 
 ## Shiori.ResponseReference
-線形配列が格納されています。  
-ここに任意の要素を設定することで、SHIORI Event の Responnse に Reference 値を返すことができます。
+A linear array is stored.  
+By setting an element here, you can return a Reference value to the SHIORI Event's response.
 
-ゴースト間コミュニケートの仕様で、Reference0 に宛先のゴースト名を設定することで同時に起動しているほかのゴーストに話しかけられます。
+For ghost-to-ghost communication, setting the target ghost name in Reference0 allows you to communicate with other ghosts that are running simultaneously.
 
-線形配列で最初は空なので、最初に書き込むときは 
+Since the linear array is initially empty, when writing to it for the first time do not write to it like this:
 ```
 Shiori.ResponseReference[0] = "ghost";
 ```
-ではなく
+Instead, you must use something like this:
 ```
 Shiori.ResponseReference.Add("ghost");
 ```
-などとする必要があります。
 
-## ステータス情報
-SHIORI Event の Status ヘッダに存在するステータスをキーとして、trueが入っています。  
-たとえばトーク中かどうかの分岐には次のように使えます:
+## Status information
+Status values present in the SHIORI Event's "Status" header are stored as keys with a value of true.   
+For example, it can be used for branching logic to check if the user is currently in a conversation:
 ```
 if(Shiori.talking){
-    //処理
+    //Processing
 }
 ```

@@ -1,9 +1,9 @@
 # TalkTimer
 
-トーク起動用のタイマー。SHIORI Eventとして直接定義されてない なでられ反応とランダムトークを起動するために使います。
+A timer for triggering talks. It is used to activate petting responses and random dialogues that are not directly defined as SHIORI Events.
 ```
-// セーブデータ読み込み後に実行されるイベント
-// 特段理由がなければこのタイミングでTalkTimerを設定するのがおすすめ
+// Event executed after loading saved data
+// It is recommended to set TalkTimer at this time unless there is a specific reason not to
 function OnAosoraLoad {
   TalkTimer.RandomTalk = RandomTalk;
   TalkTimer.KeyRandomTalkIntervalSeconds = 120;
@@ -12,56 +12,55 @@ function OnAosoraLoad {
 }
  
 talk RandomTalk {
-  ランダムトークだよ。
+  Random dialogue.
 }
  
 talk OnNadenade {
-  なでられたー。
+  I was petted.
 }
 ```
 
 ## TalkTimer.RandomTalk
-ランダムトークとして呼び出す関数。
+Function to call random dialogue.
 
 ## TalkTimer.KeyRandomTalkIntervalSeconds
 
-ランダムトーク間隔秒。  
-0を指定するとランダムトークなし。
+Random dialogue interval in seconds.  
+If 0 is specified, there is no random dialogue.
 
 ## TalkTimer.RandomTalkElapsedSeconds
 
-前回ランダムトークしてからの経過秒。  
-これがKeyRandomTalkIntervalSeconds を超えるとランダムトークを発生させます。
+Seconds elapsed since the last random dialogue.  
+If this exceeds KeyRandomTalkIntervalSeconds, a random dialogue is generated.
 
-KeyRandomTalkIntervalSeconds を更新するときなど、任意で0を設定してリセットするなども可能です。  
+It can be reset to 0 at any time, such as when updating KeyRandomTalkIntervalSeconds  
 
 ## TalkTimer.NadenadeTalk
-
-なでられトークとして呼び出す関数。
+Function to call petting responses.
 
 ## TalkTimer.NadenadeMoveThreshold
 
-同じ触り反応に対して OnMouseMove イベントが発生し続けたとき、その回数がこの値を超えるとなでられトークが発生します。  
+When OnMouseMove events occur repeatedly for the same collision, and the number of such events exceeds this value, a petting response will occur.  
 
-要するになでられの敏感度合い。デフォルトは50。  
+In other words, the sensitivity level of being petted. The default is 50.  
 
-OnMouseLeave, OnMouseHover, 他の判定のOnMouseMoveが来ると0から数え直します。  
+When OnMouseLeave, OnMouseHover, or OnMouseMove for another collision occurs, it starts counting again from 0.    
 
 ## TalkTimer.NadenadeActiveCollision
 
-なでられ反応を呼び出す判定中の判定識別子。
+The collision identifier for the collision that triggers the petting response.
 
-スクリプトから書き込むのは非推奨。
+It is not recommended to write values to it.
 
 ## TalkTimer.NadenadeMoveCount  
 
-NadenadeMoveThreshold に対して比較する、OnMouseMoveの発生回数。
+Number of occurrences of OnMouseMove to be compared against NadenadeMoveThreshold.
 
-スクリプトから書き込むのは非推奨。
+It is not recommended to write values to it.
 
 ## TalkTimer.RandomTalkQueue
-配列になっていて、要素がある場合はランダムトーク時、RandomTalkの代わりに最初の要素を取り除いて喋る。  
-次以降のトークを予約したい場合に使う。
+This is an array. If it contains elements when RandomTalk is called, the first element will be removed and called instead of RandomTalk.  
+This is used when you want to reserve the next and subsequent talks.
 ```
 talk FirstTalk{
   %{ TalkTimer.RandomTalkQueue = [SecondTalk, ThirdTalk]; }
@@ -78,6 +77,6 @@ talk ThirdTalk {
 ```
 
 ## TalkTimer.CallRandomTalk()
-ランダムトークを呼び出して結果を返します。  
-タイマーによるトーク発生時と同じようにRandomTalkQueueがあれば使用し、ランダムトークタイマーをリセットします。  
-メニューなどからランダムトークをさせるときに、時間経過で発生するランダムトークと同じことをしたい場合に使えます。
+Invokes random talk and returns the result.  
+Just like when random talk occurs due to the timer, if there is a RandomTalkQueue it will be used and the random talk timer will be reset.  
+This is used when you want to do random talk from a menu, etc., the same way as a random talk that occurs over time.

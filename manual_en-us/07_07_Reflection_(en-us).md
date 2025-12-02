@@ -1,25 +1,25 @@
 # Reflection
 
-シンプルなリフレクション機構を提供しています。蒼空では変数名などのシンボル名や関数名ははっきり別物なので、里々のようにイベントのReferenceと文字列をつなげて「Headつつかれ」にジャンプさせることができませんが、Reflectionを使うと文字列ベースでデータをもってくることができるので、同じようなことができます。
+It provides a simple reflection mechanism. In Aosora, symbol names such as variable names and function names are distinct, so it is not possible to connect event references and strings to jump to "HeadPoke" as you can in Satori. But with Reflection, data can be brought in as a string, so you can do something similar.
 ```
 local a = 0;
 
-//同じ情報をもってくる
+//These get the same information
 local b = a;
 local c = Reflection.Get("a");
 
-//同じ情報にセット
+//These set the same information
 a = 20;
 Reflection.Set("a", 20);
 
-//里々のように
+//Like in Satori
 local col = "Head";
-local func = Reflection.Get( col + "つつかれ");
+local func = Reflection.Get( col + "Poke");
 return func();
 ```
 
 ## Reflection.Get()
-名前で変数を取得します。
+Gets a variable by name.
 
 ## Reflection.Set()
-名前で変数に値を設定します。
+Sets a variable by name.

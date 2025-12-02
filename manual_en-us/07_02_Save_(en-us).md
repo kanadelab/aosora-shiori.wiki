@@ -1,16 +1,16 @@
 # Save
-セーブデータのオブジェクトです。Save.Data に任意の内容を書き込むと保存できます。セーブデータは savedata.asv に保存されます。このファイルはネットワーク更新から外したほうがいいでしょう。
+This is an object for saved data. You can save any content you want by writing it to "Save.Data". Saved data is stored in savedata.asv. It is recommended to exclude this file from network updates.
 
-セーブデータ読み込み前に OnAosoraDefaultSaveData という内部イベントが発生するので、そのときにデフォルトセーブデータを Save.Data に書き込んでおくとセーブデータを読み込んだときに、上書きしてくれます。
+An internal event called OnAosoraDefaultSaveData occurs before the save data is loaded, so if the default save data is written to Save.Data at that time, it will be overwritten when the save data is loaded.
 
-いまのところ、Saveが蒼空で唯一保存される情報を管理するオブジェクトなので、ベースウェア側が保存しない情報はここで保存するようにします。
+For now, Save is the only object that manages information to be saved in Aosora, so information that is not saved on the baseware side should be saved here.
 ```
 function OnAosoraDefaultSaveData {
-  Save.Data.UserName = "お兄ちゃん";
+  Save.Data.UserName = "Big brother";
 }
  
 talk OnBoot {
-  おはよう！ {Save.Data.UserName}！
+  Hi! {Save.Data.UserName}!
 }
 ```
-数値、true, false、null、文字列、連想配列、線形配列がセーブできますが、その他のオブジェクト類（関数や組み込みのオブジェクト）は保存できず、保存時にSave.Dataに格納されていても無視されます。
+You can save numbers, true, false, null, strings, associative arrays, and linear arrays. However, other objects (such as functions and built-in objects) cannot be saved and will be ignored even if stored in "Save.Data" during saving.

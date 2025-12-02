@@ -1,14 +1,14 @@
 # Saori
 
-SAORI-universal(dll形式のSAORI) を読み込むことができます。SAORI-basic(exe形式)は対応していません。代わりにProxy DLLを使うと動くかもしれません。
+SAORI-universal (SAORI in dll format) can be loaded. SAORI-basic (exe format) is not supported. You may be able to use the proxy DLL instead.
 
 ## Saori.Load() 
-SAORIをロードします。  
-返ってきたオブジェクトにRequest()でSAORIを呼び出せます。  
+Loads SAORI.  
+You can call the SAORI using Request() on the returned object.
 
-Requestの戻り値は連想配列で、Resultに実行結果が含まれます。また、エラーを返した場合はErrorにエラー内容が含まれます。ロード時にエラーが返った場合は、実行時エラーになります。
+The return value of "Request" is an associative array. The processing result is contained in "Result". If an error is returned, the error details are contained in "Error" If an error is returned during loading, it will result in a runtime error.
 ```
-//Satori as SAORIを呼んでみる例
+//Example of calling Satori as SAORI
 local saori = Saori.Load("satori.dll");
 function OnSaoriTest {
   return saori.Request("OnSaoriTest").Result;

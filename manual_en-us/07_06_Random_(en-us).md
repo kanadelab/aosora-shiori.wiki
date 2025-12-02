@@ -1,36 +1,36 @@
 # Random
 
-ランダム選択の機能。いまのところ機能は少ないですが、必要に応じて足すことになるかと思います。
+Random selection feature. There are not many functions at the moment, but more will be added as needed.
 
 ## Random.Select()
-線形配列からランダムで１つ取り出します。
+Randomly selects one element from a linear array.
 ```
-local word = Random.Select(["ういーっす", "うーっす", "おーす"]);
+local word = Random.Select(["Hey there", "Hey", "Yo"]);
 ```
 
 ## Random.CreateSelector()
-セレクタオブジェクトの作成。  
-関数として呼び出せるオブジェクトが返り、呼び出すと渡した線形配列から１つランダムに返します。  
+Creates a selector object.  
+This function returns an object that can be called as a function. When called, it randomly returns one element from the linear array passed to it.  
 
-この関数で取得できるオブジェクトは `function Name {...}` や `talk Name {...}` 構文で関数を作成したときに作成されるものと同じで、重複回避を使って内部のオブジェクトを抽選するものです。
-* 注意: この機能に要素として関数を入力した場合は、`function Name {...}` 構文で作成した場合と同じように、ランダムで選択されたあと関数呼び出しを行い、その結果を返します。 →[[OverloadedFunctionList|07_11_OverloadedFunctionList]]
-* 引数なしで呼び出すと、空のセレクタオブジェクトを作成します。この方法は特殊な用途にむけたものです。
+The object obtained by this function is the same as one created using the `function Name {...}` or `talk Name {...}` syntax. It uses duplicate avoidance to randomly select an internal object.
+* Note: if a function is input as an argument to this function, it will be randomly selected and then called, returning the result, just as if created using the `function Name {...}` syntax. → [[OverloadedFunctionList|07_11_OverloadedFunctionList_(en-us)]]
+* Calling it without arguments creates an empty selector object. This method is intended for special purposes.
 ```
-local selector = Random.CreateSelector(["ういーっす", "うーっす", "おーす"]);
+local selector = Random.CreateSelector(["Hey there", "Hey", "Yo"]);
 local word = selector();
 ```
-Random.CreateSelector() は使うたびにあたらしい重複判定をもったオブジェクトをつくるので、ランダム選択しようとするたびに Random.CreateSelector() を使うとうまく重複回避できません。ユニット変数や関数の外側のローカル変数として作って使うといいです。
+Random.CreateSelector() creates a new object with duplicate detection each time it is used, so if you use Random.CreateSelector() every time you want to make a random selection, it will not be able to effectively avoid duplicates. It is better to create and use it as a unit variable or a local variable outside of a function.
 
 ## Random.GetIndex()
-2値間の0以上の整数でランダムをとります。  
-線形配列のインデックスをランダムに決めたい場合などにも使えます。
+Generates a random non-negative integer between the two values.  
+This can also be used when you want to randomly determine the index of a linear array.
 ```
-local idx = Random.GetIndex(0, 10); // -> 0 ~ 9 の整数でランダム
+local idx = Random.GetIndex(0, 10); // -> Random integer from 0-9
 ```
  
 ## Random.GetNumber()
-実数によるランダム。  
-0.0 ~ 1.0 のうちのランダムな小数点数をとります。
+Random real number.  
+Generates a random decimal number between 0.0 and 1.0.
 ```
-local n = Random.GetNumber(); // 0.0 ~ 1.0 のランダム
+local n = Random.GetNumber(); // Random from 0.0-1.0
 ```

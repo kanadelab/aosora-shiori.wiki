@@ -1,24 +1,24 @@
 # TalkBuilder
 
-talkブロックの戻り値を組み立てる仕組みを制御します。
+Controls the mechanism for assembling the return value of talk blocks.
 
 ## TalkBuilder.Current.AutoLineBreak
-改行時に挿入する文字列。デフォルトは `"\n"` が設定されています。
+The string to insert at newlines. The default is `"\n"`.
 ```
 TalkBuilder.Current.AutoLineBreak = "\n";
 ```
 
 ## TalkBuilder.Current.ScopeChangeLineBreak
-スコープ切替時の改行として挿入する文字列。  
-デフォルトは `"\n\n[half]"` が設定されています。
+The string to insert as line breaks when switching scopes.  
+The default is `"\n\n[half]"`.
 ```
 TalkBuilder.Current.ScopeChangeLineBreak = "\n\n[half]";
 ```
 
 ## TalkBuilder.Current.Head
-(試験的) talk ブロックの先頭につける内容を指定します。  
-この挙動は試験的のため、頂いたご意見によって変更する可能性があります。
+(Experimental) Specifies the content to be added to the beginning of the talk block.  
+This behavior is experimental and may change based on feedback.
 
-## デフォルト値
-`TalkBuilder.Current` の中身はイベント処理ごとにデフォルト値にリセットされます。  
-`TalkBuilder.Default.～` で同じ値を書き換えることで、デフォルト値を変更できます。
+## Default value
+The contents of `TalkBuilder.Current` are reset to the default value each time an event is processed.  
+The default value can be changed by overwriting it with `TalkBuilder.Default.*`

@@ -1,32 +1,32 @@
 # Debug
 
-デバッグ関係の機能を使用することができます。  
-プロジェクトファイル(ghost.asproj, debug.asproj)でデバッグ設定を有効にしないと機能しないものもあります。
+Debugging related functions are available.  
+Some functions will not work unless debug settings are enabled in the project file (ghost.asproj, debug.asproj).
 
-プログラミング言語によっては、デバッグモードでない場合にこういった機能に入力された引数式は評価しない場合もありますが、蒼空では今のところデバッグ機能が無効であっても引数を評価します。
+In some programming languages, arguments entered into these functions may not be evaluated when not in debug mode. However, in Aosora, arguments are evaluated even when debugging functions are disabled.
 
 ## Debug.isEnabled
-デバッグモードが有効になっていたらtrue、そうでないならfalseを返します。  
-このデバッグモードは asproj 設定が有効な場合や、VSCodeからデバッグ起動された場合を示していて、ベースウェア側のSHIORIデバッグモードとは関係しません。
+Returns true if debug mode is enabled, and false if it is not.  
+This debug mode indicates when the asproj setting is enabled or when debugging is launced from VSCode, and is not related to the SHIORI debug mode on the baseware side.
 
 ## Debug.WriteLine()
-デバッグログの出力を行います。  
-VSCode デバッガに接続している場合、VSCode側にログを出力します。  
-asproj でログファイルを有効にしている場合にはそのログファイルにも出力します。
+Outputs debug logs.  
+If the VSCode debugger is connected, the log will be output to VSCode.  
+If log files are enabled in the asproj, logs are also output to those log files.
 ```
 Debug.WriteLine("log...");
 ```
 
 ## Debug.Assert()
-デバッグモードやVSCodeに接続している場合に限り、「アサート」を処理します。  
+Assertions are only processed when in debug more or connected to VSCode.  
 
-引数がない場合または、最初の引数が false と評価された場合に、tryブロックを無視するエラーを発生させて強制的にエラーを表示します。
+If there are no arguments or the first argument evaluates to false, it will raise an error that ignores "try" blocks and forces an error to be displayed.
 
-これはプログラミングで、正常時こうなるはずという条件を設定しておいて、そうでない状況が発生したら直ちにエラーにすることで不具合を調べるのに役立つ手法を提供するものです。
+This is a programming technique that helps investigate issues by establishing conditions that should occur under normal circumstances and immediately triggering an error if those conditions are not met.
 
-２番目の引数にはエラーの説明を設定できます。省略しても構いません。
+The second argument can be used to add an error description. It is optional.
 
 ```
-local test = Test();    //true を返してほしかった処理
-Debug.Assert(test, "何か間違ってる！");
+local test = Test();    //Processing that should return true
+Debug.Assert(test, "Something's wrong!");
 ```

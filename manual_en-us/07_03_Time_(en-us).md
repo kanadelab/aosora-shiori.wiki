@@ -1,40 +1,40 @@
 # Time
 
-日付と時刻取得関係です。
+Date and time acquisition.
 
 ## Time.GetNowHour()
-現在時を24時間単位で取得します。
+Gets the current hour in 24-hour format.
 ```
-local hour = Time.GetNowHour(); // 現在時
+local hour = Time.GetNowHour(); // Current hour
 ```
 
 ## Time.GetGetNowMinute()
-現在分を取得します。
+Gets the current minute.
 ```
-local minute = Time.GetNowMinute(); // 現在分
+local minute = Time.GetNowMinute(); // Current minute
 ```
 
 ## Time.GetNowYear()
-現在年を取得します。
+Gets the current year.
 ```
-local year = Time.GetNowYear(); // 現在年
+local year = Time.GetNowYear(); // Current year
 ```
 
 ## Time.GetNowMonth()
-現在月を取得します。
+Gets the current month.
 ```
-local month = Time.GetNowMonth(); // 現在月
+local month = Time.GetNowMonth(); // Current month
 ```
 
 ## Time.GetNowDate()
-現在日を取得します。
+Gets the current day.
 ```
-local date = Time.GetNowDate(); // 現在日
+local date = Time.GetNowDate(); // Current day
 ```
 
 ## Time.GetNowDayOfWeek()
-現在の曜日を示す数値を取得します。  
-0が日曜日、6が土曜日とした順番の整数です。
+Gets a number indicating the current day of the week.  
+It is an integer in a sequence where 0 is Sunday and 6 is Saturday.
 
 ## Time.GetNowUnixEpoch()
-Unixエポックというルールで時刻を示す数値を取得します。
+Gets a numerical value representing the time according to the Unix epoch rules.

@@ -1,3 +1,13 @@
+_These files have been translated from Japanese. There may be inaccuracies or outdated information. Please cross reference with the original files if something seems strange, and submit an issue or correction if needed._
+
+_Translation notes:_
+
+_- The term "talk" is often used in Japanese ghosts for what the English-speaking community would call a "dialogue", and is treated as a noun. Because "talk" is baked into the notation of Aosora, it will be used in the Japanese way in these pages to avoid confusion. Please consider "a talk" to be a dialogue or script that would be displayed in the ghost's balloon._
+
+_- "蒼空" is translated as "Aosora" or "aosora-shiori", but if you translate it semantically from Japanese, it may be translated as "blue sky" or "Aozora". Please be aware of this if you are using machine translation to view Japanese documents._
+
+----
+
 # Aosora reference document
 
 

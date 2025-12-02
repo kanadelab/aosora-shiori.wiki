@@ -17,7 +17,7 @@ SAORI として蒼空が使用されている場合に、呼び出し側のSHIOR
 
 ## Shiori.ResponseReference
 線形配列が格納されています。  
-ここに任意の要素を設定することで、SHIORI Event の Responnse に Reference 値を返すことができます。
+ここに任意の要素を設定することで、SHIORI Event の Response に Reference 値を返すことができます。
 
 ゴースト間コミュニケートの仕様で、Reference0 に宛先のゴースト名を設定することで同時に起動しているほかのゴーストに話しかけられます。
 
