@@ -23,7 +23,7 @@ If you write an expression enclosed in `{ }` within a string, the result of the 
 You can also use embedding within talk blocks.
 ```
 local a = 123;
-local str = "The number is {a + 27}";   // The number is 50
+local str = "The number is {a + 27}";   // The number is 150
 ```
 
 ### Embedding in blocks
