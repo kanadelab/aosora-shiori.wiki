@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](01_はじめに) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Introduction
 This is an explanatory document for the SHIORI "Aosora" (蒼空 / aosora-shiori) for Ukagaka ghosts.  
 If you're new to this, it's best to start with the separate tutorial or read through step by step.
