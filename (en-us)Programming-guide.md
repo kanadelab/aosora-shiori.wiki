@@ -816,7 +816,7 @@ No special settings are required.
 Syntax errors in aosora can be checked in vscode without starting the ghost.  
 Errors are indicated with red wavy lines.
 
-If aosora finds an error in a file, file analysis cannot continue past that point, so only the first error per file will be displayed.  
+If Aosora finds an error in a file, file analysis cannot continue past that point, so only the first error per file will be displayed.  
 Therefore, it is more efficient to correct errors on the spot when they appear.
 
 Note that only syntax errors can be handled, and runtime errors are not known until execution. Just because there are no errors shown here does not mean that running the ghost will not cause errors.
