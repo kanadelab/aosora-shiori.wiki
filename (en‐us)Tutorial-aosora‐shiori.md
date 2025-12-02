@@ -8,11 +8,11 @@ _- "蒼空" is translated as "Aosora" or "aosora-shiori", but if you translate i
 
 ----
 
-Corresponding version: v0.1.4
+Corresponding version: v0.4.0
 
 This is an introductory article for beginners, explaining the new SHIORI "Aosora" (蒼空, aosora-shiori) for ghosts while showing how to use it.
 
-If you are using Aosora for the first time, please take a look at this page. If you want to know more about Aosora's specifications and details of its functions, please also see the "aosora-shiori Ghost Development Guide".
+If you are using Aosora for the first time, please take a look at this page. If you want to know more about Aosora's specifications and details of its functions, please also see the "[[reference document|00_Aosora_reference_document]]".
 
 Aosora is a new SHIORI that has not been in development for very long, and changes may be made to it in the future that will cause incompatibilities. Please be aware of this in advance.
 
@@ -349,7 +349,7 @@ What we tried this time:
 
 From here on, you can try combining the elements we have learned so far to write dialogues, etc., or read on to the "Advanced topics" section.
 
-If you want to know more features, please see the "aosora-shiori Ghost Development Guide" which summarizes the details of each function.
+If you want to know more features, please see the [[reference document|00_Aosora_reference_document]] which summarizes the details of each function.
 
 ## 7. Advanced topics
 
@@ -534,7 +534,7 @@ function OnMouseDoubleClick {
 
 The condition expression would no longer be met when a is 0, and it would then break out of the loop. But no matter how many times it loops, a never becomes 0, so it loops forever and the ghost gets stuck. Aosora has a safety mechanism that aborts the process if it determines that it is an infinite loop due to a huge amount of processing being executed in a single event. Because of this it is difficult to cause SSP to be forced to terminate, but care should be taken to avoid this kind of processing.
 
-There is another loop mechanism, the "for" loop, but I will skip it here and leave the explanation to the "aosora-shiori Ghost Development Guide".
+There is another loop mechanism, the "for" loop, but I will skip it here and leave the explanation to the [[reference document|00_Aosora_reference_document]].
 
 ### Function arguments
 
@@ -646,4 +646,4 @@ You can download vscode-extension.vsix from the same page where you downloaded t
 
 ## 8. Conclusion
 
-This concludes the introductory guide to ghost development using Aosora. More detailed information beyond the "Advanced topics" can be found in the "aosora-shiori Ghost Development Guide", so please take a look at that sometime.
+This concludes the introductory guide to ghost development using Aosora. More detailed information beyond the "Advanced topics" can be found in the [[reference document|00_Aosora_reference_document]], so please take a look at that sometime.
