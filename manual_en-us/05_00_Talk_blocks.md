@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](05_00_トークブロック) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Talk blocks
 Talk blocks are a syntax structure suitable for writing dialogue content.  
 Since talk blocks use different syntax from function blocks, they must be considered separately.

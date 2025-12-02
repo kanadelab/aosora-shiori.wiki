@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](12_03_クラス) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Classes
 There is a limited version of the class functionality found in typical object-oriented languages.
 It may be easy to understand for those who have used such languages, but it is a somewhat complex feature.

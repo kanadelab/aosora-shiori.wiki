@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_05_Shiori) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Shiori
 This is an object for accessing the reference information of SHIORI Events  
 A typical usage is to use `Shiori.Reference[0]` to get the Reference0 of the event.

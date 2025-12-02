@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_09_TalkBuilder) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # TalkBuilder
 
 Controls the mechanism for assembling the return value of talk blocks.

@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_03_Time) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Time
 
 Date and time acquisition.

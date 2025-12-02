@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](14_VisualStudio_Code拡張) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # VisualStudio Code extension
 I have also released an extension for VisualStudio Code (vscode). Please check it out.    
 Download "vscode-extension.vsix" from the release, click "..." at the top of the "Extensions" sidebar in vscode, and install it using "Install from VSIX".  

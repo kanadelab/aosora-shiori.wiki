@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_04_TalkTimer) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # TalkTimer
 
 A timer for triggering talks. It is used to activate petting responses and random dialogues that are not directly defined as SHIORI Events.

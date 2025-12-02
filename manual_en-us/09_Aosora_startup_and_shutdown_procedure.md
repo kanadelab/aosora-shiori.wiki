@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](09_蒼空の起動終了処理) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Aosora startup and shutdown procedure
 This is an explanation of the behavior for when the ghost starts up and is loaded, and when it shuts down and the SHIORI is unloaded.
 

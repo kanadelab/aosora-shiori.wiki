@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_07_Reflection) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Reflection
 
 It provides a simple reflection mechanism. In Aosora, symbol names such as variable names and function names are distinct, so it is not possible to connect event references and strings to jump to "HeadPoke" as you can in Satori. But with Reflection, data can be brought in as a string, so you can do something similar.

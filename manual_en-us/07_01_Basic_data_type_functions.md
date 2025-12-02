@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_01_基本的なデータ型の機能) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Basic data type functions
 This section introduces functions that can be called as members of basic data types such as numbers, strings, associative arrays, and linear arrays.
 

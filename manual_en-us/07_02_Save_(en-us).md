@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_02_Save) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Save
 This is an object for saved data. You can save any content you want by writing it to "Save.Data". Saved data is stored in savedata.asv. It is recommended to exclude this file from network updates.
 

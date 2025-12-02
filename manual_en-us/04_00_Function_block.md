@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](04_00_関数ブロック) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Function block
 
 In a function block, a block is used to write program code like a typical script. In addition to the area inside of the function definition, areas outside of the definition are also treated as a function block.

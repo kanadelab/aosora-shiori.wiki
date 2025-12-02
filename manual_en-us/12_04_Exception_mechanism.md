@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](12_04_例外機構) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 
 # Exceptions
 Exceptions are a mechanism modeled after the error handling systems found in common programming languages.  

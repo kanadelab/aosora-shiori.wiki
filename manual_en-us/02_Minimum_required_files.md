@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](02_最低限必要なファイル) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Minimum required files
 
 These are the files and settings required to start Aosora.  

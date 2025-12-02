@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](15_エラーへの対処) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Dealing with errors
 
 First, if an error description appears on the ghost, try to correct it there; only one error can occur per file at a time, and analysis stops when an error occurs, so you will have to fix them one by one and check if it can be started.

@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](04_07_制御文) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Control statements
 Control statements are structures such as loops and branches used in function blocks.
 

@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](13_01_File) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # unit.std.File
 This is a file system access function.  
 For security reasons, all SHIORI requests where the SecurityLevel is not "Local" will fail.  

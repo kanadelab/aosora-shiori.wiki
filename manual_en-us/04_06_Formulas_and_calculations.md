@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](04_06_式と計算) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Formulas and calculations
 "Expressions" can be used almost everywhere in Aosora.  
 You can use expressions anywhere you can use literals, and literals themselves can be considered expressions.

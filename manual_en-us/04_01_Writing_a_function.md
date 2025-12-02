@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](04_01_関数を書く) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 ## Writing a function
 A function is a way to write a sequence of operations. The operations you write can be used from other functions, and can also be called by SHIORI Events.
 

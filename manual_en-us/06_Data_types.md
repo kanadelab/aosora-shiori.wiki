@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](06_データ型) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Data types
 Aosora contains basic data types like numbers and strings, structures such as associative arrays and linear arrays, and objects with various functions.
 

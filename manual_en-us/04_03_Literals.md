@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](04_03_リテラル) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Literals
 `3`, `"item"`, `1.9`, `true` are "literals" which indicate a fixed value.
 

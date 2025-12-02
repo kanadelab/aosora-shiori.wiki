@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_06_Random) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Random
 
 Random selection feature. There are not many functions at the moment, but more will be added as needed.

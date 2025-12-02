@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](04_04_シンボル名とキーワード) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Symbol names and keywords
 A symbol name is a name that can be used when writing a script, such as for variables and functions.
 Keywords are special words used by Aosora, such as `local` and `if`, and symbols cannot use these names.

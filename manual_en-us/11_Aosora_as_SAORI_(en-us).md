@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](11_Aosora_as_SAORI) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Aosora as SAORI
 
 Aosora can be loaded as SAORI.  

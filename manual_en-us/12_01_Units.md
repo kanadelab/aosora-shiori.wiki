@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](12_01_ユニット) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Units
 Units are a feature equivalent to namespaces and packages in other programming languages. Aosora doesn't have a concept like package management, and because it's a dynamic language, namespaces didn't seem right. So, I defined my own keyword, "unit".
 

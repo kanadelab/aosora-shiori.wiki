@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_10_Debug) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Debug
 
 Debugging related functions are available.  

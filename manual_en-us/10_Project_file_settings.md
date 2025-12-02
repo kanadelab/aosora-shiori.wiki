@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](10_プロジェクトファイル設定) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Project file settings
 The following items can be set in ghost.asproj and debug.asproj.  
 * Lines with commas are applied as settings if any of the following settings apply.  

@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](04_05_変数) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Variables
 You can declare (create) variables in function blocks.  
 Variables can be used to store numbers or strings during calculations.

@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](05_01_行頭指示) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Start of line directives
 If you write like this, it will be indented like a function and will be easier to read. In the actual dialogue, the indented parts will be ignored and it will only say "Hello!"
 ```

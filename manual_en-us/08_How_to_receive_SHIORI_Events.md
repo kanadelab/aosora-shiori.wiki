@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](08_SHIORI_Eventの受け方) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # How to receive SHIORI Events
 I have mentioned it many times so far, but I will explain the reaction to SHIORI Events again.
 

@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](12_02_ユニットファイル) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Unit files
 Even if you use units to group scripts into separate functions, having multiple units means you have to write each one individually in ghost.asproj when using them, which is cumbersome.  
 In such cases, use unit files.

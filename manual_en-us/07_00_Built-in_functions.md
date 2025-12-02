@@ -1,3 +1,7 @@
+_This document has been translated from Japanese. Please check the [original document](07_00_組み込み機能群) if something seems incorrect or outdated, and submit an issue if needed._
+
+----
+
 # Built-in functions
 Functions commonly used in ghost development, such as retrieving SHIORI Event references, processing strings, and saving data, can be used without any special preparation.
 
