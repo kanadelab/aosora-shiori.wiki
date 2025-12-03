@@ -17,7 +17,7 @@ _- "蒼空" is translated as "Aosora" or "aosora-shiori", but if you translate i
 * [[Minimum required files|02_Minimum_required_files]]
 * [[How to write a script|03_How_to_write_a_script]]
 * [[Function block|04_00_Function_block]]
-  * [[Writing a gunction|04_01_Writing_a_function]]
+  * [[Writing a function|04_01_Writing_a_function]]
   * [[Literals|04_02_Literals]]
   * [[Symbol names and keywords|04_03_Symbol_names_and_keywords]]
   * [[Variables|04_04_Variables]]
