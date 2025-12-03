@@ -1,4 +1,4 @@
-_This document has been translated from Japanese. Please check the [original document](04_06_式と計算) if something seems incorrect or outdated, and submit an issue if needed._
+_This document has been translated from Japanese. Please check the [original document](04_05_式と計算) if something seems incorrect or outdated, and submit an issue if needed._
 
 ----
 

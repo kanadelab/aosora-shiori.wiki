@@ -1,4 +1,4 @@
-_This document has been translated from Japanese. Please check the [original document](04_07_制御文) if something seems incorrect or outdated, and submit an issue if needed._
+_This document has been translated from Japanese. Please check the [original document](04_06_制御文) if something seems incorrect or outdated, and submit an issue if needed._
 
 ----
 
