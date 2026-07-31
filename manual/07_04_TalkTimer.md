@@ -21,7 +21,24 @@ talk OnNadenade {
 ```
 
 ## TalkTimer.RandomTalk
-ランダムトークとして呼び出す関数。
+ランダムトークとして呼び出す関数を設定できます。
+
+## TalkTimer.RandomTalkHandler
+ランダムトークを発生させるときに呼び出す関数を設定できます。  
+設定してないか null の場合は、TalkTimer.CallRandomTalk() を使用してランダムトークを発生させます。
+
+これは通常設定する必要はありませんが、TalkTimer がランダムトークを発生させるタイミングで任意の処理を行いたいときに使うことができます。  
+戻り値がランダムトークになるので、たとえば下記のように、何か任意の処理を行った後でランダムトークを行うといった処理ができます。
+```
+TalkTimer.RandomTalkHandler = function {
+
+  // 何らかの処理....
+
+  return TalkTimer.CallRandomTalk();
+};
+```
+TalkTimer.CallRandomTalk() を使用せずに、任意の内容を喋らせることもできます。  
+ただし、TalkTimer.CallRandomTalk() には TalkTimer.RandomTalkElapsedSeconds をリセットする作用もあるので、使用しない場合は自分でリセットしてください。そうしないと連続で RandomTalkHandler が呼び出されてしまいます。
 
 ## TalkTimer.KeyRandomTalkIntervalSeconds
 
