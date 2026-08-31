@@ -40,7 +40,7 @@ TalkTimer.RandomTalkHandler = function {
 TalkTimer.CallRandomTalk() を使用せずに、任意の内容を喋らせることもできます。  
 ただし、TalkTimer.CallRandomTalk() には TalkTimer.RandomTalkElapsedSeconds をリセットする作用もあるので、使用しない場合は自分でリセットしてください。そうしないと連続で RandomTalkHandler が呼び出されてしまいます。
 
-## TalkTimer.KeyRandomTalkIntervalSeconds
+## TalkTimer.RandomTalkIntervalSeconds
 
 ランダムトーク間隔秒。  
 0を指定するとランダムトークなし。
